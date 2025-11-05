@@ -1,0 +1,12 @@
+# Ignore built binary extension for dt_timeint (local copy)
+dt_timeint/dt_timeint.pyd
+
+# Bytecode
+__pycache__/
+.pytest_cache/
+
+# Virtual environment
+.venv/
+
+# CMake/build artifacts
+src/back_end/fem/c++/build/

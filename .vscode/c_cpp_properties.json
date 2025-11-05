@@ -1,0 +1,33 @@
+{
+    "configurations": [
+        {
+            "name": "Windows",
+            "compilerPath": "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/cl.exe",
+            "cStandard": "c11",
+            "cppStandard": "c++17",
+            "intelliSenseMode": "windows-msvc-x64",
+            "includePath": [
+                "${workspaceFolder}/src/back_end/fem/c++/include",
+                "${workspaceFolder}/src/back_end/fem/c++/include/fem",
+                "${workspaceFolder}/src/third_party/eigen-3.4.1",
+                "${workspaceFolder}/src/third_party/eigen-3.4.1/Eigen",
+                "${workspaceFolder}/src/**",
+                "${workspaceFolder}/.venv/Include",
+                "${workspaceFolder}/.venv/Lib/site-packages/pybind11/include"
+            ],
+            "browse": {
+                "path": [
+                    "${workspaceFolder}/src/back_end/fem/c++/include",
+                    "${workspaceFolder}/src/back_end/fem/c++/include/fem",
+                    "${workspaceFolder}/src/third_party/eigen-3.4.1",
+                    "${workspaceFolder}/src/third_party/eigen-3.4.1/Eigen",
+                    "${workspaceFolder}/src/**",
+                    "${workspaceFolder}/.venv/Include",
+                    "${workspaceFolder}/.venv/Lib/site-packages/pybind11/include"
+                ],
+                "limitSymbolsToIncludedHeaders": true
+            }
+        }
+    ],
+    "version": 4
+}
