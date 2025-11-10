@@ -12,7 +12,30 @@ the build/Release directory and copies it to dt_timeint\_dt_timeint.pyd.
 $ErrorActionPreference = 'Stop'
 
 $scriptDir = Split-Path -Parent $MyInvocation.MyCommand.Definition
-$repoRoot = Split-Path -Parent (Split-Path -Parent $scriptDir)
+
+# Find the repository root by walking upwards until we find a top-level `dt_timeint`
+function Find-RepoRootUpwards {
+    param([string]$startDir)
+    $resolved = Resolve-Path $startDir -ErrorAction SilentlyContinue
+    if ($resolved) { $cur = $resolved.Path } else { $cur = $startDir }
+    $lastCandidate = $null
+    while ($true) {
+        if (-not [string]::IsNullOrWhiteSpace($cur)) {
+            if (Test-Path (Join-Path $cur 'dt_timeint')) { $lastCandidate = $cur }
+        } else {
+            break
+        }
+        # guard against empty current path before computing parent
+        $parent = Split-Path -Parent $cur
+        if ($parent -eq $cur) { break }
+        $cur = $parent
+    }
+    if ($lastCandidate) { return $lastCandidate }
+    # fallback: use startDir's parent parent if nothing found
+    return (Split-Path -Parent (Split-Path -Parent $startDir))
+}
+
+$repoRoot = Find-RepoRootUpwards -startDir $scriptDir
 $buildRelease = Join-Path $scriptDir 'build\Release'
 if (-not (Test-Path $buildRelease)) {
     Write-Error "Build Release directory not found: $buildRelease"

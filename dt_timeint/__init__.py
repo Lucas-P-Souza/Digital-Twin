@@ -1,88 +1,64 @@
-"""Lightweight package wrapper to expose the compiled dt_timeint extension.
+﻿"""dt_timeint package wrapper.
 
-This package tries to load a binary extension named `_dt_timeint*.pyd` placed
-next to this __init__.py (preferred), or falls back to locating the
-build/Release directory under `src/back_end/fem/c++/build/Release`.
+This wrapper will try several strategies to load the compiled extension so that
+``import dt_timeint`` works when running ``python src/back_end/main.py``.
 
-Usage:
-    import dt_timeint
-    # functions are available at module level
+Strategy:
+1. Try to import a sibling compiled module named ``_dt_timeint`` (if present).
+2. Otherwise, search the package directory for a compiled extension (``*.pyd``) and
+   load it using an ExtensionFileLoader under the module name ``dt_timeint`` so the
+   extension's PyInit symbol matches.
 
-This keeps imports stable during development without installing the .pyd
-into the venv site-packages. Use the provided script
-`src/back_end/fem/c++/copy_pyd_to_dt_timeint_pkg.ps1` to copy the built
-artifact into this package as `_dt_timeint.pyd`.
+If loading fails, callers can inspect the underlying exception by calling
+``dt_timeint._raise_load_error()``.
 """
-from __future__ import annotations
-import importlib.machinery
-import importlib.util
-import sys
-from pathlib import Path
 
-__all__ = []
+_DT_TIMEINT_LOADED = False
+_load_error = None
 
-_LOADED = None
+import importlib.machinery, importlib.util, sys, pathlib, types
 
-def _try_load(path: Path, module_fqname: str):
-    """Load an extension module from path under the given fully-qualified
-    module name (e.g. 'dt_timeint.dt_timeint') and return the module."""
-    loader = importlib.machinery.ExtensionFileLoader(module_fqname, str(path))
-    spec = importlib.util.spec_from_loader(module_fqname, loader)
-    module = importlib.util.module_from_spec(spec)
-    loader.exec_module(module)
-    return module
+# 1) Prefer a sibling compiled module named _dt_timeint
+try:
+    from ._dt_timeint import *   # noqa: F401,F403
+    _DT_TIMEINT_LOADED = True
+except Exception as _e1:
+    _load_error = _e1
 
+if not _DT_TIMEINT_LOADED:
+    # 2) Try to locate any compiled extension file in this package and load it as
+    # the module name 'dt_timeint' (this matches the PyInit symbol usually built).
+    try:
+        pkg_dir = pathlib.Path(__file__).parent
+        pyd_path = None
+        for p in pkg_dir.iterdir():
+            if p.suffix.lower() in ('.pyd', '.dll') and 'dt_timeint' in p.name.lower():
+                pyd_path = str(p)
+                break
+        if pyd_path:
+            loader = importlib.machinery.ExtensionFileLoader('dt_timeint', pyd_path)
+            spec = importlib.util.spec_from_loader('dt_timeint', loader)
+            module = importlib.util.module_from_spec(spec)
+            # Execute the compiled module; it should register as module name 'dt_timeint'
+            loader.exec_module(module)
+            # Copy public attributes into this package module namespace
+            for k, v in module.__dict__.items():
+                if not k.startswith('_'):
+                    globals()[k] = v
+            _DT_TIMEINT_LOADED = True
+        else:
+            # No compiled file found; keep the original error (if any)
+            pass
+    except Exception as _e2:
+        # Record whichever error happened last
+        _load_error = _e2
 
-def _locate_and_load():
-    here = Path(__file__).resolve().parent
-    # 1) Prefer a local dt_timeint*.pyd placed inside this package and import
-    # it as a submodule (dt_timeint.dt_timeint). This avoids name collisions
-    # with the package itself.
-    candidates = list(here.glob('dt_timeint*.pyd')) + list(here.glob('_dt_timeint*.pyd'))
-    if candidates:
-        return _try_load(candidates[0], f"{__package__}.dt_timeint")
+def _is_loaded():
+    """Return True if the compiled extension loaded successfully."""
+    return _DT_TIMEINT_LOADED
 
-    # 2) Try the common local build/Release path relative to the repository root.
-    # Walk upwards until we find a directory containing 'src', otherwise use
-    # the current directory as a fallback.
-    repo_root = here
-    cur = here
-    while True:
-        if (cur / 'src').exists():
-            repo_root = cur
-            break
-        if cur.parent == cur:
-            # reached filesystem root
-            repo_root = here
-            break
-        cur = cur.parent
-
-    build_release = repo_root / 'src' / 'back_end' / 'fem' / 'c++' / 'build' / 'Release'
-    if build_release.exists():
-        pyds = list(build_release.glob('dt_timeint*.pyd'))
-        if pyds:
-            return _try_load(pyds[0], f"{__package__}.dt_timeint")
-
-    # 3) No further fallback here — if we didn't find a binary artifact,
-    #    return None so the caller raises a clear ImportError.
-    return None
-
-
-_LOADED = _locate_and_load()
-if _LOADED is None:
-    raise ImportError("Could not find compiled dt_timeint extension. Build it and place the .pyd in this package (see src/back_end/fem/c++/copy_pyd_to_dt_timeint_pkg.ps1)")
-
-# Expose symbols at package level
-for k, v in list(vars(_LOADED).items()):
-    # Skip private names and module objects exported by the extension
-    if k.startswith('_'):
-        continue
-    if isinstance(v, type(sys)):
-        # skip module objects (e.g. importlib, sys) to avoid leaking internals
-        continue
-    globals()[k] = v
-    __all__.append(k)
-
-# Clean up helper names from this package's namespace if present
-for _n in ('importlib', 'importlib.machinery', 'importlib.util', 'sys', 'Path', '_LOADED', '_try_load', '_locate_and_load', 'here', 'repo_root', 'cur', 'build_release', 'pyds', 'candidates'):
-    globals().pop(_n, None)
+if not _DT_TIMEINT_LOADED:
+    def _raise_load_error():
+        """Raise a helpful ImportError including the original exception details."""
+        raise ImportError(f"dt_timeint extension did not load: {_load_error}")
+    globals()['_raise_load_error'] = _raise_load_error

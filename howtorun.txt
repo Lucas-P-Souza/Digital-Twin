@@ -1,0 +1,38 @@
+Quick steps to run project (Windows, from repo root)
+
+1) Create and activate a Python virtual environment (Windows PowerShell):
+
+   python -m venv .venv
+   & .\.venv\Scripts\Activate.ps1
+
+2) Install Python build/runtime dependencies:
+
+   python -m pip install --upgrade pip
+   python -m pip install -r requirements.txt
+
+   (If you want plotting support: python -m pip install matplotlib)
+
+3) Build the C++ pybind11 extension (from repo root) — this script configures CMake
+   and copies the built .pyd into the top-level `dt_timeint` package:
+
+   & .\src\back_end\fem\c++\build.ps1
+
+   Notes:
+   - On Windows you need a working C++ toolchain (Visual Studio Build Tools / MSVC).
+   - If CMake can't find pybind11, ensure step 2 installed `pybind11` in the venv.
+
+4) Run the C++ main script (repository root):
+
+   & .\.venv\Scripts\python.exe .\src\back_end\main_cpp.py
+
+5) Expected results and troubleshooting:
+
+   - The script generates several WAV audio files under
+     `src/back_end/results/audios/` (example: string_debut.wav).
+   - If you see warnings about missing plotting libraries (matplotlib), install it
+     as noted in step 2 to enable plot output.
+   - If the C++ extension cannot be found, ensure `dt_timeint/dt_timeint.pyd` exists
+     (the `build.ps1` script copies it). You may delete any stale `_dt_timeint.pyd`
+     to avoid ambiguity.
+
+That's it — short, direct steps to go from an empty repo to a working `main_cpp.py` run.
