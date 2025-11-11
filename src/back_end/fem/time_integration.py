@@ -1,3 +1,4 @@
+"""
 from __future__ import annotations
 
 import numpy as np
@@ -32,12 +33,10 @@ def definir_parametres_simulation(delta_t: float, T_total: float):
 # Calcule le premier pas U1 par différences centrées (diagnostic).
 def calculer_u1(M: np.ndarray, C: np.ndarray, K: np.ndarray,
                 U_n: np.ndarray, U_nm1: np.ndarray, delta_t: float) -> np.ndarray:
-    """
-    Formulation (discrétisation classique):
-    - A = M/Δt^2 + C/(2Δt) + K
-    - rhs = (2M/Δt^2) U_n − (M/Δt^2 − C/(2Δt)) U_{n−1}
-    - U_1 = A^{-1} rhs, résolu par numpy.linalg.solve
-    """
+    #Formulation (discrétisation classique):
+    #- A = M/Δt^2 + C/(2Δt) + K
+    #- rhs = (2M/Δt^2) U_n − (M/Δt^2 − C/(2Δt)) U_{n−1}
+    #- U_1 = A^{-1} rhs, résolu par numpy.linalg.solve
 
     # Validations simples des entrées
     # Verifie que M, C, K sont 2D
@@ -185,21 +184,19 @@ def integrer_newmark_beta(
     V0: np.ndarray | None = None,
     A0: np.ndarray | None = None,
  ) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
-    """
-    Étapes clés et formules:
-    - Détection des DDLs contraints (Dirichlet) puis extraction des sous-matrices libres M_ff, C_ff, K_ff.
-    - Si A0 non fournie, résolution A0_ff = M_ff^{-1}(F0_ff − C_ff V0_ff − K_ff U0_ff).
-    - Coefficients (β=1/4, γ=1/2):
-        a0 = 1/(β Δt^2), a1 = γ/(β Δt), a2 = 1/(β Δt), a3 = 1/(2β) − 1,
-        a4 = γ/β − 1, a5 = Δt(γ/(2β) − 1)
-    - Matrice efficace constante: K_eff = K_ff + a1 C_ff + a0 M_ff
-    - Pour k→k+1: résoudre U_{k+1}^f dans
-        K_eff U_{k+1}^f = F_{k+1}^f + M_ff(a0 U_k^f + a2 V_k^f + a3 A_k^f)
-                                       + C_ff(a1 U_k^f + a4 V_k^f + a5 A_k^f)
-      puis mettre à jour:
-        A_{k+1}^f = a0(U_{k+1}^f − U_k^f) − a2 V_k^f − a3 A_k^f
-        V_{k+1}^f = V_k^f + Δt[(1−γ)A_k^f + γ A_{k+1}^f]
-    """
+    #Étapes clés et formules:
+    #- Détection des DDLs contraints (Dirichlet) puis extraction des sous-matrices libres M_ff, C_ff, K_ff.
+    #- Si A0 non fournie, résolution A0_ff = M_ff^{-1}(F0_ff − C_ff V0_ff − K_ff U0_ff).
+    #- Coefficients (β=1/4, γ=1/2):
+    #    a0 = 1/(β Δt^2), a1 = γ/(β Δt), a2 = 1/(β Δt), a3 = 1/(2β) − 1,
+    #    a4 = γ/β − 1, a5 = Δt(γ/(2β) − 1)
+    #- Matrice efficace constante: K_eff = K_ff + a1 C_ff + a0 M_ff
+    #- Pour k→k+1: résoudre U_{k+1}^f dans
+    #    K_eff U_{k+1}^f = F_{k+1}^f + M_ff(a0 U_k^f + a2 V_k^f + a3 A_k^f)
+    #                                   + C_ff(a1 U_k^f + a4 V_k^f + a5 A_k^f)
+    #  puis mettre à jour:
+    #    A_{k+1}^f = a0(U_{k+1}^f − U_k^f) − a2 V_k^f − a3 A_k^f
+    #    V_{k+1}^f = V_k^f + Δt[(1−γ)A_k^f + γ A_{k+1}^f]
 
     # Vérifie que dt et t_max sont positifs
     if dt <= 0 or t_max <= 0:
@@ -423,3 +420,4 @@ def calculer_energies_dans_le_temps(M: np.ndarray, K: np.ndarray, U: np.ndarray,
 
     # Retour des résultats
     return Ek, Ep, Etot
+"""

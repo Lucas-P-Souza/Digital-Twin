@@ -1,5 +1,6 @@
 from PyQt5.QtWidgets import QMainWindow, QWidget, QVBoxLayout, QHBoxLayout, QLabel, QSizePolicy, QPushButton
 from PyQt5.QtCore import Qt, QTimer, QObject, pyqtSignal
+import time
 import math
 try:
     # import relatif lorsqu'on utilise le package
@@ -9,7 +10,11 @@ except Exception:
     from corde_widget import CordeWidget
 try:
     # integração com o back-end (controlador de simulação)
-    from src.back_end.integration import SimulationController, SimSettings  # type: ignore
+    from src.back_end.sim_ctrl import SimulationController  # type: ignore
+    # SimSettings is optional metadata; if not provided by the backend define a minimal stub
+    class SimSettings:
+        def __init__(self):
+            pass
 except Exception:
     # fallback quando executado diretamente sem backend completo
     class SimSettings:  # minimal stub
@@ -44,7 +49,7 @@ except Exception:
 class MainWindow(QMainWindow):
 
     # ça marche pour initialiser la fenêtre principale
-    def __init__(self, audio_manager=None):
+    def __init__(self, audio_manager=None, sim_ctrl=None):
         super().__init__()
         self.setWindowTitle("Digital Twin – Guitare numérique")
         self.setGeometry(300, 100, 1200, 900)
@@ -98,11 +103,24 @@ class MainWindow(QMainWindow):
                 self._last_pluck = "✔"
                 self._update_cursor_status()
                 self._pluck_timer.start(500)
-                self.sim_ctrl.trigger(
-                    note_cursor_pos_percent=note_pct,
-                    pluck_cursor_pos_percent=pluck_pct,
-                    excited=True,
-                )
+                # include wall-clock timestamp and node hints when available
+                trigger_payload = {
+                    "note_cursor_pos_percent": note_pct,
+                    "pluck_cursor_pos_percent": pluck_pct,
+                    "excited": True,
+                    "wall_ts": time.perf_counter(),
+                }
+                try:
+                    if node_note is not None:
+                        trigger_payload["note_node"] = int(node_note)
+                except Exception:
+                    pass
+                try:
+                    if node_strike is not None:
+                        trigger_payload["pluck_node"] = int(node_strike)
+                except Exception:
+                    pass
+                self.sim_ctrl.trigger(**trigger_payload)
                 # --- feedback terminal ---
                 try:
                     note_info = f"Nœud {node_note}, Élément {elem_note}, x={x_note:.3f} m" if (node_note is not None and elem_note is not None and x_note is not None) else None
@@ -217,10 +235,14 @@ class MainWindow(QMainWindow):
         self._bridge.simFinished.connect(self._on_sim_finished)
 
         # --- contrôleur de simulation du back-end ---
-        # paramètres par défaut cohérents avec le back-end
-        sim_settings = SimSettings()
-        # (optionnel) on pourrait exposer un Dialogue pour changer ces valeurs
-        self.sim_ctrl = SimulationController(sim_settings)
+        # allow injection of a SimulationController instance (main process will
+        # usually pass one). If not provided, instantiate the controller class
+        # (useful when running the GUI standalone for development).
+        if sim_ctrl is not None:
+            self.sim_ctrl = sim_ctrl
+        else:
+            sim_settings = SimSettings()
+            self.sim_ctrl = SimulationController(sim_settings)
         # callbacks usam sinais (thread-safe)
         self.sim_ctrl.on_started = lambda: self._bridge.simStarted.emit()
         self.sim_ctrl.on_finished = lambda out: self._bridge.simFinished.emit(str(out))
@@ -405,6 +427,32 @@ class MainWindow(QMainWindow):
                 return
             self._last_press = "✔"
             self._update_cursor_status()
+            # notify backend that press is active
+            try:
+                # before signalling press True, provide a hint about which node to press
+                press_node = None
+                try:
+                    press_node = self.corde_widget.nearest_node_index(self.corde_widget.cursor_pos)
+                except Exception:
+                    press_node = None
+                payload = {"wall_ts": time.perf_counter()}
+                try:
+                    if press_node is not None:
+                        payload["press_nodes"] = [int(press_node)]
+                        payload["press_cursor_pos_percent"] = float(self.corde_widget.cursor_pos) * 100.0
+                except Exception:
+                    pass
+                try:
+                    # send a small trigger with press metadata (will be popped by worker)
+                    if hasattr(self, 'sim_ctrl') and callable(getattr(self.sim_ctrl, 'trigger', None)):
+                        self.sim_ctrl.trigger(**payload)
+                except Exception:
+                    pass
+                # finally toggle the press flag
+                if hasattr(self, 'sim_ctrl') and callable(getattr(self.sim_ctrl, 'press', None)):
+                    self.sim_ctrl.press(True)
+            except Exception:
+                pass
             return
 
         if qt_key == Qt.Key_Escape:
@@ -449,6 +497,18 @@ class MainWindow(QMainWindow):
         if qt_key == Qt.Key_W:
             try:
                 self._clear_press()
+                # notify backend that press has been released
+                try:
+                    # include a release timestamp so worker can map release inside chunk
+                    if hasattr(self, 'sim_ctrl') and callable(getattr(self.sim_ctrl, 'trigger', None)):
+                        self.sim_ctrl.trigger(press_release_wall_ts=time.perf_counter())
+                except Exception:
+                    pass
+                try:
+                    if hasattr(self, 'sim_ctrl') and callable(getattr(self.sim_ctrl, 'press', None)):
+                        self.sim_ctrl.press(False)
+                except Exception:
+                    pass
             except Exception:
                 pass
             return
