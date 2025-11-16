@@ -16,6 +16,8 @@ Behavioural contract:
 from __future__ import annotations
 
 import sys
+import os
+import queue
 import time
 from pathlib import Path
 from collections import deque
@@ -281,8 +283,52 @@ def main() -> None:
     import threading
     import signal
 
+    # --- CSV writer background thread (non-blocking for simulation) ---
+    from src.back_end.io.exports import append_deplacement_csv_block
+
+    pos_queue: "queue.Queue" = queue.Queue(maxsize=128)
+
+    # --- Instrumentation / telemetry ---
+    # collect processing times (seconds), sleep times applied (seconds), and dropped blocks
+    inst_process_times = []  # list of recent process_time samples
+    inst_sleep_times = []    # list of recent sleep_time samples
+    inst_dropped_blocks_total = 0
+    inst_dropped_blocks_since_report = 0
+    inst_log_interval = 100  # report every N chunks
+    inst_chunks_processed = 0
+    def csv_writer_worker(savepath: str, q: "queue.Queue"):
+        """Background thread that consumes (t_abs, U_block) tuples and appends them to CSV.
+
+        The worker exits when it receives a None sentinel.
+        """
+        try:
+            while True:
+                try:
+                    item = q.get(timeout=0.5)
+                except Exception:
+                    # timeout: check again for graceful shutdown
+                    continue
+                if item is None:
+                    break
+                try:
+                    t_block, U_block = item
+                    # ensure numpy arrays
+                    t_block = np.asarray(t_block, dtype=float)
+                    U_block = np.asarray(U_block, dtype=float)
+                    append_deplacement_csv_block(t_block, U_block, savepath)
+                except Exception as e:
+                    # swallow to avoid crashing writer thread; print for debugging
+                    print("CSV writer error:", e)
+                finally:
+                    try:
+                        q.task_done()
+                    except Exception:
+                        pass
+        except Exception as e:
+            print("CSV writer fatal error:", e)
+
     def simulation_worker():
-        nonlocal running, t_acc, iter_count, loop_iter, U_prev, V_prev, A_prev, last_press_nodes, last_press_release_wall_ts, last_press_nodes_wall_ts
+        nonlocal running, t_acc, iter_count, loop_iter, U_prev, V_prev, A_prev, last_press_nodes, last_press_release_wall_ts, last_press_nodes_wall_ts, inst_process_times, inst_sleep_times, inst_dropped_blocks_total, inst_dropped_blocks_since_report, inst_log_interval, inst_chunks_processed
         prev_press = False
         # main loop (similar logic as before) but sources flags from sim_ctrl
         try:
@@ -423,6 +469,7 @@ def main() -> None:
                     t_pieces = []
                     first_seg = True
 
+                    seg_time_offset = 0.0
                     for i_seg in range(len(cut_sorted) - 1):
                         t0s = cut_sorted[i_seg]
                         t1s = cut_sorted[i_seg + 1]
@@ -482,6 +529,23 @@ def main() -> None:
                         except Exception as e:
                             raise RuntimeError("C++ per-segment integrator failed: " + str(e)) from e
 
+                        # enqueue this segment's outputs (time absolute = t_acc + seg_time_offset + t_loc_out)
+                        try:
+                            t_loc_arr = np.asarray(t_loc_out, dtype=float)
+                            t_abs_block = t_acc + float(seg_time_offset) + t_loc_arr
+                            # copy U_loc to avoid mutation
+                            try:
+                                pos_queue.put_nowait((t_abs_block, U_loc.copy()))
+                            except queue.Full:
+                                # queue full: count dropped block and continue (don't block sim)
+                                inst_dropped_blocks_total += 1
+                                inst_dropped_blocks_since_report += 1
+                            except Exception as _e:
+                                # unexpected enqueue error: log and continue
+                                print("pos_queue enqueue error (segment):", _e)
+                        except Exception:
+                            pass
+
                         if first_seg:
                             t_pieces.append(np.asarray(t_loc_out, dtype=float))
                             U_pieces.append(U_loc)
@@ -497,6 +561,11 @@ def main() -> None:
                         U_prev = np.asarray(U_loc[:, -1], dtype=float)
                         V_prev = np.asarray(V_loc[:, -1], dtype=float)
                         A_prev = np.asarray(A_loc[:, -1], dtype=float)
+                        # advance local time offset by the segment duration
+                        try:
+                            seg_time_offset += float(np.asarray(t_loc_out, dtype=float)[-1])
+                        except Exception:
+                            pass
 
                     if t_pieces:
                         t_loc_cat = np.concatenate(t_pieces, axis=0)
@@ -533,6 +602,20 @@ def main() -> None:
                     except Exception as e:
                         raise RuntimeError("C++ per-segment integrator failed: " + str(e)) from e
 
+                    # enqueue whole-chunk block (absolute times = t_acc + t_loc_out)
+                    try:
+                        t_loc_arr = np.asarray(t_loc_out, dtype=float)
+                        t_abs_block = t_acc + t_loc_arr
+                        try:
+                            pos_queue.put_nowait((t_abs_block, U_loc.copy()))
+                        except queue.Full:
+                            inst_dropped_blocks_total += 1
+                            inst_dropped_blocks_since_report += 1
+                        except Exception as _e:
+                            print("pos_queue enqueue error (chunk):", _e)
+                    except Exception:
+                        pass
+
                     U_prev = np.asarray(U_loc[:, -1], dtype=float)
                     V_prev = np.asarray(V_loc[:, -1], dtype=float)
                     A_prev = np.asarray(A_loc[:, -1], dtype=float)
@@ -550,6 +633,43 @@ def main() -> None:
                     print(f"[buffer] last 5 center values (most recent last): {last5}")
 
                 prev_press = press_flag_now
+                # --- Instrumentation: pacing and logging ---
+                try:
+                    inst_chunks_processed += 1
+                    loop_end = time.perf_counter()
+                    # chunk_wall_start defined at start of iteration
+                    process_time = float(loop_end - chunk_wall_start)
+                    sleep_time = max(0.0, float(chunk_seconds) - process_time)
+                    inst_process_times.append(process_time)
+                    inst_sleep_times.append(sleep_time)
+                    # apply pacing to try to match sim time to wall-clock
+                    if sleep_time > 0.0:
+                        try:
+                            time.sleep(sleep_time)
+                        except Exception:
+                            pass
+
+                    # periodic reporting: mean + percentiles
+                    if (inst_chunks_processed % inst_log_interval) == 0:
+                        try:
+                            import numpy as _np
+                            proc_arr = _np.asarray(inst_process_times, dtype=float)
+                            sleep_arr = _np.asarray(inst_sleep_times, dtype=float)
+                            mean_proc = float(proc_arr.mean()) if proc_arr.size > 0 else 0.0
+                            p50 = float(_np.percentile(proc_arr, 50)) if proc_arr.size > 0 else 0.0
+                            p90 = float(_np.percentile(proc_arr, 90)) if proc_arr.size > 0 else 0.0
+                            p99 = float(_np.percentile(proc_arr, 99)) if proc_arr.size > 0 else 0.0
+                            mean_sleep = float(sleep_arr.mean()) if sleep_arr.size > 0 else 0.0
+                            print(f"[instr] chunks={inst_chunks_processed} proc_mean={mean_proc:.6f}s p50={p50:.6f}s p90={p90:.6f}s p99={p99:.6f}s sleep_mean={mean_sleep:.6f}s dropped_total={inst_dropped_blocks_total} dropped_recent={inst_dropped_blocks_since_report}")
+                        except Exception as _e:
+                            print("Instrumentation logging error:", _e)
+                        # reset recent counter and trim stored samples to avoid unbounded growth
+                        inst_dropped_blocks_since_report = 0
+                        if len(inst_process_times) > 10000:
+                            inst_process_times[:] = inst_process_times[-5000:]
+                            inst_sleep_times[:] = inst_sleep_times[-5000:]
+                except Exception as _e:
+                    print("Instrumentation error:", _e)
         except Exception as exc:
             print("Simulation worker error:", exc)
 
@@ -576,6 +696,16 @@ def main() -> None:
         # GUI not available; continue headless
         main_win = None
 
+    # start CSV writer thread
+    try:
+        from pathlib import Path as _Path
+        csv_default = str((_Path(__file__).resolve().parent / 'results' / 'data' / 'positions_stream.csv'))
+    except Exception:
+        csv_default = 'results/data/positions_stream.csv'
+    csv_savepath = getattr(_cfg, 'POSITIONS_CSV_PATH', csv_default)
+    writer_thread = threading.Thread(target=csv_writer_worker, args=(csv_savepath, pos_queue), daemon=True)
+    writer_thread.start()
+
     sim_thread = threading.Thread(target=simulation_worker, daemon=True)
     sim_thread.start()
 
@@ -600,6 +730,18 @@ def main() -> None:
         finally:
             running = False
             sim_thread.join(timeout=1.0)
+            # stop CSV writer and wait for it to finish
+            try:
+                pos_queue.put_nowait(None)
+            except Exception:
+                try:
+                    pos_queue.put(None)
+                except Exception:
+                    pass
+            try:
+                writer_thread.join(timeout=2.0)
+            except Exception:
+                pass
     else:
         # headless: run until KeyboardInterrupt
         try:
@@ -608,6 +750,18 @@ def main() -> None:
         except KeyboardInterrupt:
             running = False
         sim_thread.join()
+        # stop CSV writer and wait for it to finish
+        try:
+            pos_queue.put_nowait(None)
+        except Exception:
+            try:
+                pos_queue.put(None)
+            except Exception:
+                pass
+        try:
+            writer_thread.join(timeout=2.0)
+        except Exception:
+            pass
 
     print("Simulação finalizada.")
 

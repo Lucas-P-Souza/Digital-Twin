@@ -34,6 +34,11 @@ WAVE_SPEED: float = sqrt(T / MU)                                    # c(m/s) = s
 FUNDAMENTAL_FREQ_IDEAL: float = (1.0 / (2.0 * L)) * WAVE_SPEED      # f1(Hz) = (1/(2L)) * c
 # NOTE : Diagnostic uniquement — n'affecte pas M, K, C ni l'intégration
 
+# Pas de pas d'intégration par défaut explicite dans le fichier initial —
+# fournir DT ici permet d'unifier le pas entre les entrypoints Python/C++.
+# Valeur recommandée pour audio: 44.1 kHz
+DT: float = 1.0 / 44100.0
+
 # =============================================================
 # 2. AMORTISSEMENT (Rayleigh)
 #    C = α M + β K (déduit automatiquement à partir de cibles modales)
@@ -228,6 +233,14 @@ SNAPSHOTS_SHOW_LEGEND = False    # True / False
 # Interrupteur central de débogage (único ON/OFF)
 # Agora todas as flags de debug dependem apenas de DEBUG_ENABLED.
 DEBUG_ENABLED: bool = False
+
+# =============================================================
+# 6.1. AUDIO SELF-TEST (DEBUG)
+# ------------------------------------------------------------
+# If True, the main application will push a short sine into the audio
+# producer immediately after audio initialization. Useful to validate the
+# audio path inside the full app. Disable for normal runs.
+AUDIO_SELF_TEST: bool = True
 
 # Interrupteurs pour activer/désactiver les sorties de fichiers (pour débogage terminal uniquement)
 # OUTPUT_ENABLE_IMAGES : contrôle tous les PNG (modes, x(t), énergies, FFT, snapshots, frame t0)
