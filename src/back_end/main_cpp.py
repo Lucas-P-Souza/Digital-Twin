@@ -49,8 +49,8 @@ except ModuleNotFoundError:
 
 
 def main_cpp() -> None:
-    # main that mirrors main1() but uses the C++ time_integration bindings (pybind11)
-    # This duplicates the logic of main1 but calls the C++ integrator where possible.
+    # main that mirrors main_py but uses the C++ time_integration bindings (pybind11)
+    # This duplicates the logic of main_py but calls the C++ integrator where possible.
     # The goal is to run the same simulation flow but with dt_timeint (compiled module).
     print("Running main() with C++ time integration bindings")
 

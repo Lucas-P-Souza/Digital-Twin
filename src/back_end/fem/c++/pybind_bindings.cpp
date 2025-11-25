@@ -13,6 +13,10 @@ PYBIND11_MODULE(dt_timeint, m) {
 
     m.def("integrer_newmark_beta_with_forces",
         [](const Eigen::MatrixXd &M, const Eigen::MatrixXd &C, const Eigen::MatrixXd &K, const Eigen::MatrixXd &Fmat, double dt) {
+            // Debug: print shapes to help diagnose crashes during integration
+            try {
+                py::print("[DEBUG] integrer_newmark_beta_with_forces called: n=", M.rows(), "n_steps=", Fmat.cols(), "dt=", dt);
+            } catch (...) {}
             auto res = integrer_newmark_beta_with_forces(M, C, K, Fmat, dt);
             // return tuple of numpy arrays
             return py::make_tuple(std::get<0>(res), std::get<1>(res), std::get<2>(res), std::get<3>(res));
@@ -40,6 +44,9 @@ PYBIND11_MODULE(dt_timeint, m) {
             // storage without an extra copy. Compute the number of columns
             // before moving so we can set t_max outside the lambda.
             int ncols = static_cast<int>(Fmat.cols());
+            try {
+                py::print("[DEBUG] integrer_newmark_beta_with_forces_ic called: n=", M.rows(), "n_steps=", ncols, "U0.size=", U0.size());
+            } catch (...) {}
             ForceProvider F = [Fmat_closure = std::move(Fmat)](double /*t*/, int k) -> Eigen::VectorXd {
                 int kk = k;
                 if (kk < 0) kk = 0;
