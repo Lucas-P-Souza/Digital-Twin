@@ -109,20 +109,23 @@ if ($pyds.Count -eq 0) {
     $pyds | ForEach-Object { Write-Host " - $($_.FullName)" }
 }
 
-# If we found built .pyd files, attempt to copy the first one into the
-# repository top-level package `dt_timeint` by invoking the helper script.
-try {
-    if ($pyds.Count -gt 0) {
-        $copyScript = Join-Path $scriptDir 'copy_pyd_to_dt_timeint_pkg.ps1'
-        if (Test-Path $copyScript) {
-            Write-Host "Copying built .pyd into top-level dt_timeint package..." -ForegroundColor Cyan
-            & $copyScript
-        } else {
-            Write-Host "Copy helper script not found at: $copyScript" -ForegroundColor Yellow
-        }
+# If we found built .pyd files, copy the first one into the repository
+# top-level package `dt_timeint`. This inlines the previous helper so
+# `build.ps1` is the single canonical script to build+install the artifact.
+if ($pyds.Count -gt 0) {
+    try {
+        # Determine repository root (prefer venv parent when available)
+        if ($venvPath) { $repoRoot = Split-Path -Parent $venvPath } else { $repoRoot = Split-Path -Parent $scriptDir }
+        $dstDir = Join-Path $repoRoot 'dt_timeint'
+        if (-not (Test-Path $dstDir)) { New-Item -ItemType Directory -Path $dstDir | Out-Null }
+        $src = $pyds[0].FullName
+        $dst = Join-Path $dstDir 'dt_timeint.pyd'
+        Write-Host "Copying built .pyd into top-level dt_timeint package..." -ForegroundColor Cyan
+        Copy-Item -Path $src -Destination $dst -Force
+        Write-Host "Copied to: $dst" -ForegroundColor Green
+    } catch {
+        Write-Warning "Automatic copy of .pyd into dt_timeint package failed: $($_.Exception.Message)"
     }
-} catch {
-    Write-Warning "Automatic copy of .pyd into dt_timeint package failed: $($_.Exception.Message)"
 }
 
 # Print quick test instruction for Python import

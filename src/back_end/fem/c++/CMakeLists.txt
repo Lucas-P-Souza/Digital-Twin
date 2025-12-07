@@ -45,8 +45,14 @@ else()
 	set(EIGEN_LIB_TARGET Eigen3::Eigen)
 endif()
 
-# Collect C++ sources: allow files directly under src/ and in src/fem/
-file(GLOB SRC_FEM_SRC src/*.cpp src/fem/*.cpp)
+# Collect only the minimal C++ sources required by the Python bindings.
+# We keep an explicit list instead of a broad GLOB to avoid compiling
+# unrelated utilities (modal, interactions) that are not necessary for
+# the time-integration bindings.
+set(SRC_FEM_SRC
+	${CMAKE_CURRENT_SOURCE_DIR}/src/fem/time_integration.cpp
+	${CMAKE_CURRENT_SOURCE_DIR}/src/fem/formulation.cpp
+)
 # pybind bindings source is at project root (pybind_bindings.cpp)
 set(SRC_FILES ${SRC_FEM_SRC} ${CMAKE_CURRENT_SOURCE_DIR}/pybind_bindings.cpp)
 

@@ -28,7 +28,7 @@ RESULTS_DATA_DIR: Path = RESULTS_DIR / "data"
 # WAVE_SPEED : Vitesse de l'onde (m/s)
 # FUNDAMENTAL_FREQ_IDEAL : Fréquence fondamentale idéale (Hz) (sans rigidité ni amortissement)
 L: float = 0.65                     # cm
-T: float = 72.0                     # Newtons
+T: float = 70.0                     # Newtons
 MU: float = 0.00311                 # kg/m (0.5 g/m)
 WAVE_SPEED: float = sqrt(T / MU)                                    # c(m/s) = sqrt(T/μ)
 FUNDAMENTAL_FREQ_IDEAL: float = (1.0 / (2.0 * L)) * WAVE_SPEED      # f1(Hz) = (1/(2L)) * c
@@ -247,7 +247,6 @@ AUDIO_SELF_TEST: bool = True
 # OUTPUT_ENABLE_GIFS : contrôle l'animation GIF
 # OUTPUT_ENABLE_CSV : contrôle l'export CSV des déplacements
 OUTPUT_ENABLE_IMAGES: bool = True
-OUTPUT_ENABLE_GIFS: bool = False
 OUTPUT_ENABLE_CSV: bool = True
 # NOTE : Ces interrupteurs n'affectent pas le calcul (Newmark, M/K/C), uniquement les E/S.
 

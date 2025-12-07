@@ -77,13 +77,14 @@ def main_cpp() -> None:
     # Paramètres pour la simulation temporelle (copiés de main1)
     delta_t = float(getattr(_cfg, "DT", 1e-4))
     # excitation timings (simple sequence of plucks) — no press events in C++ main
-    nos_press = [6, 11, 17, 21, 25, 29, 34, 38, 41, 44, 48, 51]
+    #nos_press = [6, 11, 17, 21, 25, 29, 34, 38, 41, 44, 48, 51, 51, 48, 44, 41, 38, 34, 29, 25, 21, 17, 11, 6]
+    nos_press = [6, 17, 25, 34, 41, 41, 41, 6, 17, 6, 17, 17, 17]
     exc_times = []
     t0 = 1.0
     for idx, node_press in enumerate(nos_press, start=1):
         t_pinc = t0 + 1.0
         exc_times.append(t_pinc)
-        if idx == 6:
+        if idx == 6 or idx == 18:
             t0 = t0 + 1.0 + 1.0
         else:
             t0 = t0 + 1.0
@@ -188,7 +189,8 @@ def main_cpp() -> None:
     ti = 1.0
     tp = 1.0
     exc_times = []
-    nos_press = [6, 11, 17, 21, 25, 29, 34, 38, 41, 44, 48, 51]
+    #nos_press = [6, 11, 17, 21, 25, 29, 34, 38, 41, 44, 48, 51, 51 , 48, 44, 41, 38, 34, 29, 25, 21, 17, 11, 6]
+    nos_press = [6, 17, 25, 34, 41, 41, 41, 6, 17, 6, 17, 17, 17]
     press_events = []
     for idx, node_press in enumerate(nos_press, start=1):
         t_press_on = t0_press

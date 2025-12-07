@@ -1,5 +1,5 @@
 # Ignore built binary extension for dt_timeint (local copy)
-dt_timeint/dt_timeint.pyd
+#dt_timeint/dt_timeint.pyd
 
 # Bytecode
 __pycache__/
