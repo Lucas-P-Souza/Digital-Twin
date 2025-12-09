@@ -1,0 +1,1306 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <PreferredToolArchitecture>x64</PreferredToolArchitecture>
+  </PropertyGroup>
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="MinSizeRel|x64">
+      <Configuration>MinSizeRel</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="RelWithDebInfo|x64">
+      <Configuration>RelWithDebInfo</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{7C11994D-4BC3-3FB4-B3B8-6A4BB9A13F78}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <WindowsTargetPlatformVersion>10.0.26100.0</WindowsTargetPlatformVersion>
+    <Platform>x64</Platform>
+    <ProjectName>all_snippets</ProjectName>
+    <VCProjectUpgraderObjectName>NoUpgrade</VCProjectUpgraderObjectName>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Utility</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Utility</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'" Label="Configuration">
+    <ConfigurationType>Utility</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'" Label="Configuration">
+    <ConfigurationType>Utility</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup>
+    <_ProjectFileVersion>10.0.20506.1</_ProjectFileVersion>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">$(Platform)\$(Configuration)\$(ProjectName)\</IntDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='Release|x64'">$(Platform)\$(Configuration)\$(ProjectName)\</IntDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">$(Platform)\$(Configuration)\$(ProjectName)\</IntDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">$(Platform)\$(Configuration)\$(ProjectName)\</IntDir>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Midl>
+      <AdditionalIncludeDirectories>C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Midl>
+      <AdditionalIncludeDirectories>C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">
+    <Midl>
+      <AdditionalIncludeDirectories>C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">
+    <Midl>
+      <AdditionalIncludeDirectories>C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <CustomBuild Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-src\doc\snippets\CMakeLists.txt">
+      <UseUtf8Encoding>Always</UseUtf8Encoding>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Building Custom Rule C:/Users/lucas/OneDrive/Documentos/ENIB/digital_twin/src/back_end/fem/c++/build/_deps/eigen-src/doc/snippets/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SC:/Users/lucas/OneDrive/Documentos/ENIB/digital_twin/src/back_end/fem/c++ -BC:/Users/lucas/OneDrive/Documentos/ENIB/digital_twin/src/back_end/fem/c++/build --check-stamp-file C:/Users/lucas/OneDrive/Documentos/ENIB/digital_twin/src/back_end/fem/c++/build/_deps/eigen-build/doc/snippets/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-src\doc\snippets\compile_snippet.cpp.in;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</LinkObjects>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Building Custom Rule C:/Users/lucas/OneDrive/Documentos/ENIB/digital_twin/src/back_end/fem/c++/build/_deps/eigen-src/doc/snippets/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|x64'">setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SC:/Users/lucas/OneDrive/Documentos/ENIB/digital_twin/src/back_end/fem/c++ -BC:/Users/lucas/OneDrive/Documentos/ENIB/digital_twin/src/back_end/fem/c++/build --check-stamp-file C:/Users/lucas/OneDrive/Documentos/ENIB/digital_twin/src/back_end/fem/c++/build/_deps/eigen-build/doc/snippets/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-src\doc\snippets\compile_snippet.cpp.in;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</LinkObjects>
+      <Message Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">Building Custom Rule C:/Users/lucas/OneDrive/Documentos/ENIB/digital_twin/src/back_end/fem/c++/build/_deps/eigen-src/doc/snippets/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SC:/Users/lucas/OneDrive/Documentos/ENIB/digital_twin/src/back_end/fem/c++ -BC:/Users/lucas/OneDrive/Documentos/ENIB/digital_twin/src/back_end/fem/c++/build --check-stamp-file C:/Users/lucas/OneDrive/Documentos/ENIB/digital_twin/src/back_end/fem/c++/build/_deps/eigen-build/doc/snippets/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-src\doc\snippets\compile_snippet.cpp.in;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">false</LinkObjects>
+      <Message Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">Building Custom Rule C:/Users/lucas/OneDrive/Documentos/ENIB/digital_twin/src/back_end/fem/c++/build/_deps/eigen-src/doc/snippets/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SC:/Users/lucas/OneDrive/Documentos/ENIB/digital_twin/src/back_end/fem/c++ -BC:/Users/lucas/OneDrive/Documentos/ENIB/digital_twin/src/back_end/fem/c++/build --check-stamp-file C:/Users/lucas/OneDrive/Documentos/ENIB/digital_twin/src/back_end/fem/c++/build/_deps/eigen-build/doc/snippets/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-src\doc\snippets\compile_snippet.cpp.in;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">false</LinkObjects>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+  </ItemGroup>
+  <ItemGroup />
+  <ItemGroup>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\ZERO_CHECK.vcxproj">
+      <Project>{96DE7771-CEC3-3C32-A449-EC3F054424C3}</Project>
+      <Name>ZERO_CHECK</Name>
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_AngleAxis_mimic_euler.vcxproj">
+      <Project>{BBB81005-A73B-3EB3-98A5-CF61621BE896}</Project>
+      <Name>compile_AngleAxis_mimic_euler</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_BiCGSTAB_simple.vcxproj">
+      <Project>{FE1C71D5-EC02-366A-A8B4-5DEB093187CE}</Project>
+      <Name>compile_BiCGSTAB_simple</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_BiCGSTAB_step_by_step.vcxproj">
+      <Project>{B9A45D92-CC2D-3472-92F8-ED9103755FF1}</Project>
+      <Name>compile_BiCGSTAB_step_by_step</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_ColPivHouseholderQR_solve.vcxproj">
+      <Project>{AE8544B9-E727-35C7-AC9E-B3B25144E38C}</Project>
+      <Name>compile_ColPivHouseholderQR_solve</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_ComplexEigenSolver_compute.vcxproj">
+      <Project>{3C54ADB4-3E1E-32ED-A28E-94A579C6F068}</Project>
+      <Name>compile_ComplexEigenSolver_compute</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_ComplexEigenSolver_eigenvalues.vcxproj">
+      <Project>{12654BE2-5C16-3D7D-BCEE-6EE543965670}</Project>
+      <Name>compile_ComplexEigenSolver_eigenvalues</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_ComplexEigenSolver_eigenvectors.vcxproj">
+      <Project>{6A316F36-7DC8-3630-AA20-FF141EEE5A82}</Project>
+      <Name>compile_ComplexEigenSolver_eigenvectors</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_ComplexSchur_compute.vcxproj">
+      <Project>{467867FB-F2B2-3E02-8564-4512B19EB630}</Project>
+      <Name>compile_ComplexSchur_compute</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_ComplexSchur_matrixT.vcxproj">
+      <Project>{035D1BEE-6495-3B4C-9ECF-47FA2A65E22D}</Project>
+      <Name>compile_ComplexSchur_matrixT</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_ComplexSchur_matrixU.vcxproj">
+      <Project>{07D333A6-7175-3ADC-9953-15C59B09E52E}</Project>
+      <Name>compile_ComplexSchur_matrixU</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Cwise_abs.vcxproj">
+      <Project>{37B06C82-9077-3350-A8F6-7EF1F5B9DBDD}</Project>
+      <Name>compile_Cwise_abs</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Cwise_abs2.vcxproj">
+      <Project>{690A0E3B-0E8E-397F-8320-C66F416A5C13}</Project>
+      <Name>compile_Cwise_abs2</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Cwise_acos.vcxproj">
+      <Project>{2421819D-EFB7-3A72-904F-67A8F5919ACA}</Project>
+      <Name>compile_Cwise_acos</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Cwise_arg.vcxproj">
+      <Project>{AED47E97-F09E-3C96-84A6-1639BB3EFCE7}</Project>
+      <Name>compile_Cwise_arg</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Cwise_array_power_array.vcxproj">
+      <Project>{D50DDF5F-579A-308D-A146-6D203FE5AB38}</Project>
+      <Name>compile_Cwise_array_power_array</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Cwise_asin.vcxproj">
+      <Project>{E26F86CB-19F4-35E3-8374-DBF8568F18F9}</Project>
+      <Name>compile_Cwise_asin</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Cwise_atan.vcxproj">
+      <Project>{41290304-4986-314D-8F1F-2E46F5068EB6}</Project>
+      <Name>compile_Cwise_atan</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Cwise_boolean_and.vcxproj">
+      <Project>{026E2516-D603-31DD-B657-7D5F8225944C}</Project>
+      <Name>compile_Cwise_boolean_and</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Cwise_boolean_not.vcxproj">
+      <Project>{ED3ADE93-BEE4-359F-9DE1-09853707F7C7}</Project>
+      <Name>compile_Cwise_boolean_not</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Cwise_boolean_or.vcxproj">
+      <Project>{4433B2F4-C9EF-3323-ABB2-4B9FF394A8D7}</Project>
+      <Name>compile_Cwise_boolean_or</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Cwise_boolean_xor.vcxproj">
+      <Project>{3223A391-BDF5-36CB-8918-BFDC2F841300}</Project>
+      <Name>compile_Cwise_boolean_xor</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Cwise_ceil.vcxproj">
+      <Project>{E2D82F26-7054-31E5-BF15-A9B9B621281A}</Project>
+      <Name>compile_Cwise_ceil</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Cwise_cos.vcxproj">
+      <Project>{293BAA43-3124-30D2-9169-C54C48E07060}</Project>
+      <Name>compile_Cwise_cos</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Cwise_cosh.vcxproj">
+      <Project>{2190EF06-C734-3996-B56C-F6CCCC71343F}</Project>
+      <Name>compile_Cwise_cosh</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Cwise_cube.vcxproj">
+      <Project>{C3E8F9E1-9E6D-3154-8D46-8B9C8488BB59}</Project>
+      <Name>compile_Cwise_cube</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Cwise_equal_equal.vcxproj">
+      <Project>{A0FEBABB-C2F5-3ED8-9D87-FCCF0A3C60FF}</Project>
+      <Name>compile_Cwise_equal_equal</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Cwise_exp.vcxproj">
+      <Project>{C2DD69B8-70B6-35B4-B1D1-305196FDB109}</Project>
+      <Name>compile_Cwise_exp</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Cwise_floor.vcxproj">
+      <Project>{4389FA1A-BBBA-336E-9D8D-B04942CA2FAB}</Project>
+      <Name>compile_Cwise_floor</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Cwise_greater.vcxproj">
+      <Project>{C4E2EA30-4373-36EF-A2AA-0888425F16E3}</Project>
+      <Name>compile_Cwise_greater</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Cwise_greater_equal.vcxproj">
+      <Project>{E7EB4519-230F-3843-9627-42A713F823F6}</Project>
+      <Name>compile_Cwise_greater_equal</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Cwise_inverse.vcxproj">
+      <Project>{D21CA972-43BA-3B4E-95B6-57CDB0730767}</Project>
+      <Name>compile_Cwise_inverse</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Cwise_isFinite.vcxproj">
+      <Project>{6FBFB5F9-43D6-3A6D-89A5-62CBB52A2F4D}</Project>
+      <Name>compile_Cwise_isFinite</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Cwise_isInf.vcxproj">
+      <Project>{80F63091-2D6D-37E3-B852-5D75C9192F71}</Project>
+      <Name>compile_Cwise_isInf</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Cwise_isNaN.vcxproj">
+      <Project>{6C0BC298-265B-306C-8174-8A340369092A}</Project>
+      <Name>compile_Cwise_isNaN</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Cwise_less.vcxproj">
+      <Project>{28E3A35F-2EBB-3CAD-B359-67442239C581}</Project>
+      <Name>compile_Cwise_less</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Cwise_less_equal.vcxproj">
+      <Project>{7378516F-BF8F-3E6A-A894-7830B1BCA58D}</Project>
+      <Name>compile_Cwise_less_equal</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Cwise_log.vcxproj">
+      <Project>{52B46303-5B07-380C-A8C2-DBF6E0A663F3}</Project>
+      <Name>compile_Cwise_log</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Cwise_log10.vcxproj">
+      <Project>{183F3311-1481-3328-A30A-C2A412ED495C}</Project>
+      <Name>compile_Cwise_log10</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Cwise_max.vcxproj">
+      <Project>{F5C65AF2-60B2-3FB6-9A1B-BB470B5F5E0C}</Project>
+      <Name>compile_Cwise_max</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Cwise_min.vcxproj">
+      <Project>{B96CB45A-CEE9-3C74-9C8A-5EF7E7873216}</Project>
+      <Name>compile_Cwise_min</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Cwise_minus.vcxproj">
+      <Project>{6532F12F-EFB7-3591-9A80-42FD4D964D5F}</Project>
+      <Name>compile_Cwise_minus</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Cwise_minus_equal.vcxproj">
+      <Project>{137B779E-0675-332C-A9CB-CFABBEF071C4}</Project>
+      <Name>compile_Cwise_minus_equal</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Cwise_not_equal.vcxproj">
+      <Project>{D2D52B88-2905-3880-AE0F-E522CBFE8279}</Project>
+      <Name>compile_Cwise_not_equal</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Cwise_plus.vcxproj">
+      <Project>{300A7D4F-EE62-3A8F-A922-646790A6A864}</Project>
+      <Name>compile_Cwise_plus</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Cwise_plus_equal.vcxproj">
+      <Project>{ED87DC34-AAD9-390B-81F2-81CEC4DD0DFD}</Project>
+      <Name>compile_Cwise_plus_equal</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Cwise_pow.vcxproj">
+      <Project>{CAC05016-0F27-3F9E-8338-37173ACBD00F}</Project>
+      <Name>compile_Cwise_pow</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Cwise_product.vcxproj">
+      <Project>{15D45DA2-1B2A-3AC5-AB89-1C4E4866D4D9}</Project>
+      <Name>compile_Cwise_product</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Cwise_quotient.vcxproj">
+      <Project>{0886C91F-A189-32CB-A3BD-48E9A8DAE310}</Project>
+      <Name>compile_Cwise_quotient</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Cwise_rint.vcxproj">
+      <Project>{82D2C5B3-4F5A-38F5-8994-49D9B214F81F}</Project>
+      <Name>compile_Cwise_rint</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Cwise_round.vcxproj">
+      <Project>{0FC5652D-93F5-36F9-A54F-EDFACC8B1E1D}</Project>
+      <Name>compile_Cwise_round</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Cwise_scalar_power_array.vcxproj">
+      <Project>{80D56F2B-0C10-3E1E-84C2-BB1FF7832A37}</Project>
+      <Name>compile_Cwise_scalar_power_array</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Cwise_sign.vcxproj">
+      <Project>{B687C1EB-5C37-3136-8405-E62C7C7F354B}</Project>
+      <Name>compile_Cwise_sign</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Cwise_sin.vcxproj">
+      <Project>{E482C8BA-DE0C-391E-8E18-399066F98C19}</Project>
+      <Name>compile_Cwise_sin</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Cwise_sinh.vcxproj">
+      <Project>{05D8B945-728A-30DD-8AB8-BAE91B96C1A9}</Project>
+      <Name>compile_Cwise_sinh</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Cwise_slash_equal.vcxproj">
+      <Project>{5394B68A-D812-3CB7-993A-2AEA1ABA9E30}</Project>
+      <Name>compile_Cwise_slash_equal</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Cwise_sqrt.vcxproj">
+      <Project>{B37D534E-2F4E-3FF8-B57D-74A78CC9B210}</Project>
+      <Name>compile_Cwise_sqrt</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Cwise_square.vcxproj">
+      <Project>{4E604473-92E6-3B90-8C38-75AEC5723F32}</Project>
+      <Name>compile_Cwise_square</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Cwise_tan.vcxproj">
+      <Project>{9058CBBB-60D7-3490-9033-CB7615A6D9AE}</Project>
+      <Name>compile_Cwise_tan</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Cwise_tanh.vcxproj">
+      <Project>{C3C7B392-F923-353E-8BB0-7B289899B89B}</Project>
+      <Name>compile_Cwise_tanh</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Cwise_times_equal.vcxproj">
+      <Project>{DC8AC132-48F3-33E9-9515-EA315613333D}</Project>
+      <Name>compile_Cwise_times_equal</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_DenseBase_LinSpaced.vcxproj">
+      <Project>{97C54BC2-FBA6-31D8-ADF8-75AE761BFAD5}</Project>
+      <Name>compile_DenseBase_LinSpaced</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_DenseBase_LinSpacedInt.vcxproj">
+      <Project>{9CEDD564-27FB-3F02-AE48-13AD646E7B71}</Project>
+      <Name>compile_DenseBase_LinSpacedInt</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_DenseBase_LinSpaced_seq_deprecated.vcxproj">
+      <Project>{DB73AECD-625C-3ADD-A95F-8215E2D66844}</Project>
+      <Name>compile_DenseBase_LinSpaced_seq_deprecated</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_DenseBase_setLinSpaced.vcxproj">
+      <Project>{7D37908A-C1EF-3698-9491-E3B963D5C3A2}</Project>
+      <Name>compile_DenseBase_setLinSpaced</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_DirectionWise_hnormalized.vcxproj">
+      <Project>{97BCDAA8-D0C1-313A-81AE-CE45D0912367}</Project>
+      <Name>compile_DirectionWise_hnormalized</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_DirectionWise_replicate.vcxproj">
+      <Project>{70A2B9D4-6BCC-3F15-9977-7A504AA173BC}</Project>
+      <Name>compile_DirectionWise_replicate</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_DirectionWise_replicate_int.vcxproj">
+      <Project>{FF613921-AD1B-388B-AE30-E247159A75DC}</Project>
+      <Name>compile_DirectionWise_replicate_int</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_EigenSolver_EigenSolver_MatrixType.vcxproj">
+      <Project>{6EF6D525-40A4-36B4-8C47-856E28E55587}</Project>
+      <Name>compile_EigenSolver_EigenSolver_MatrixType</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_EigenSolver_compute.vcxproj">
+      <Project>{E7F8E58D-9D3A-3C83-ACFB-07AE6304AB5D}</Project>
+      <Name>compile_EigenSolver_compute</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_EigenSolver_eigenvalues.vcxproj">
+      <Project>{7CF95DBF-A96B-30D8-B5D5-D5CEB2BBEAE2}</Project>
+      <Name>compile_EigenSolver_eigenvalues</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_EigenSolver_eigenvectors.vcxproj">
+      <Project>{F04A4149-69F1-3954-AD21-9F1B3E891138}</Project>
+      <Name>compile_EigenSolver_eigenvectors</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_EigenSolver_pseudoEigenvectors.vcxproj">
+      <Project>{88A05DCF-3AC1-3590-B621-93092BEEC9F7}</Project>
+      <Name>compile_EigenSolver_pseudoEigenvectors</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_FullPivHouseholderQR_solve.vcxproj">
+      <Project>{3705DC36-044F-3443-ADC5-B16F20ECD018}</Project>
+      <Name>compile_FullPivHouseholderQR_solve</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_FullPivLU_image.vcxproj">
+      <Project>{9FF7EB7A-BCED-3027-9F46-BB722C19BDA0}</Project>
+      <Name>compile_FullPivLU_image</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_FullPivLU_kernel.vcxproj">
+      <Project>{2E339C64-925B-3596-B3CC-0785F8A7F74D}</Project>
+      <Name>compile_FullPivLU_kernel</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_FullPivLU_solve.vcxproj">
+      <Project>{3EFA177A-9C3B-3490-8EAD-B78C54867495}</Project>
+      <Name>compile_FullPivLU_solve</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_GeneralizedEigenSolver.vcxproj">
+      <Project>{A46EC825-9331-3983-B6C7-63A0ED94B76D}</Project>
+      <Name>compile_GeneralizedEigenSolver</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_HessenbergDecomposition_compute.vcxproj">
+      <Project>{2B20D7EA-595E-3A1F-9B60-26784DC4712B}</Project>
+      <Name>compile_HessenbergDecomposition_compute</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_HessenbergDecomposition_matrixH.vcxproj">
+      <Project>{1ACBF073-828B-35F0-9BE6-C913FE326619}</Project>
+      <Name>compile_HessenbergDecomposition_matrixH</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_HessenbergDecomposition_packedMatrix.vcxproj">
+      <Project>{9B12B7BD-7FE9-3599-8329-5C3BCF9BC69C}</Project>
+      <Name>compile_HessenbergDecomposition_packedMatrix</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_HouseholderQR_householderQ.vcxproj">
+      <Project>{320FD606-1773-3BB8-AAFD-19BAE8F3C8F0}</Project>
+      <Name>compile_HouseholderQR_householderQ</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_HouseholderQR_solve.vcxproj">
+      <Project>{2B8656F3-9CB5-3758-80E9-E07AEC6174B9}</Project>
+      <Name>compile_HouseholderQR_solve</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_HouseholderSequence_HouseholderSequence.vcxproj">
+      <Project>{AC4C2967-65ED-3382-8BDC-5C84326B4174}</Project>
+      <Name>compile_HouseholderSequence_HouseholderSequence</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_IOFormat.vcxproj">
+      <Project>{650EF837-422E-3279-9680-DF85B097F9FC}</Project>
+      <Name>compile_IOFormat</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_JacobiSVD_basic.vcxproj">
+      <Project>{9AB1C009-95F9-303E-A583-50BED844C13D}</Project>
+      <Name>compile_JacobiSVD_basic</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Jacobi_makeGivens.vcxproj">
+      <Project>{7027652A-CD77-31C1-97EF-BD7D204736F6}</Project>
+      <Name>compile_Jacobi_makeGivens</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Jacobi_makeJacobi.vcxproj">
+      <Project>{F127CB75-2F24-318B-9974-493F132B3D60}</Project>
+      <Name>compile_Jacobi_makeJacobi</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_LLT_example.vcxproj">
+      <Project>{A54F8E48-21C3-3ACD-8683-1A6BDEEC4E77}</Project>
+      <Name>compile_LLT_example</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_LLT_solve.vcxproj">
+      <Project>{6234334E-0ACB-33B1-95E9-D2E62A716CAA}</Project>
+      <Name>compile_LLT_solve</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_LeastSquaresNormalEquations.vcxproj">
+      <Project>{454C3271-E0C7-3AC2-A97E-FDF15A39CA7D}</Project>
+      <Name>compile_LeastSquaresNormalEquations</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_LeastSquaresQR.vcxproj">
+      <Project>{4E11E74A-FD23-3DE2-940E-3D1653A80193}</Project>
+      <Name>compile_LeastSquaresQR</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Map_general_stride.vcxproj">
+      <Project>{9C603573-FA90-3B50-9543-778129B4DDF9}</Project>
+      <Name>compile_Map_general_stride</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Map_inner_stride.vcxproj">
+      <Project>{74284388-ACE5-342D-8093-9CAB4C354710}</Project>
+      <Name>compile_Map_inner_stride</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Map_outer_stride.vcxproj">
+      <Project>{861E33B0-05B9-3827-8E4E-0B34A2540E9A}</Project>
+      <Name>compile_Map_outer_stride</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Map_placement_new.vcxproj">
+      <Project>{1D95EC2D-F655-3829-AE71-45F61E488FD5}</Project>
+      <Name>compile_Map_placement_new</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Map_simple.vcxproj">
+      <Project>{1C82433A-80FB-3C5C-8283-701164CDBF9B}</Project>
+      <Name>compile_Map_simple</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_adjoint.vcxproj">
+      <Project>{2B13D56C-4C57-3381-A859-B44C67025CC8}</Project>
+      <Name>compile_MatrixBase_adjoint</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_all.vcxproj">
+      <Project>{B6260258-9E64-392C-8410-C875F86821D0}</Project>
+      <Name>compile_MatrixBase_all</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_applyOnTheLeft.vcxproj">
+      <Project>{28483D9D-6A62-38D8-BE8A-E758478DD478}</Project>
+      <Name>compile_MatrixBase_applyOnTheLeft</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_applyOnTheRight.vcxproj">
+      <Project>{3F36EFB5-27B2-3B52-BBBA-07FCFF22407F}</Project>
+      <Name>compile_MatrixBase_applyOnTheRight</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_array.vcxproj">
+      <Project>{07530466-D053-34FF-A701-338A063E0133}</Project>
+      <Name>compile_MatrixBase_array</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_array_const.vcxproj">
+      <Project>{95018BE1-177B-3988-8BEE-2DF0A8C4D335}</Project>
+      <Name>compile_MatrixBase_array_const</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_asDiagonal.vcxproj">
+      <Project>{09443170-AC99-3D8F-9D0C-DF011AE98CB8}</Project>
+      <Name>compile_MatrixBase_asDiagonal</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_block_int_int.vcxproj">
+      <Project>{54DA508F-75AD-3DA5-99E6-9F86AFE1DBD2}</Project>
+      <Name>compile_MatrixBase_block_int_int</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_block_int_int_int_int.vcxproj">
+      <Project>{DEACEB55-92C1-383C-A704-1A895A0354B2}</Project>
+      <Name>compile_MatrixBase_block_int_int_int_int</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_bottomLeftCorner_int_int.vcxproj">
+      <Project>{495991B8-5C68-3B91-A993-2518C432FAAA}</Project>
+      <Name>compile_MatrixBase_bottomLeftCorner_int_int</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_bottomRightCorner_int_int.vcxproj">
+      <Project>{3D4D017B-90B3-336F-90F2-BED7A471C9A9}</Project>
+      <Name>compile_MatrixBase_bottomRightCorner_int_int</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_bottomRows_int.vcxproj">
+      <Project>{9DAF9764-582E-345C-8F70-AEAB2FA4DFCD}</Project>
+      <Name>compile_MatrixBase_bottomRows_int</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_cast.vcxproj">
+      <Project>{CB4DAB10-FBC4-3627-BA39-338DB3569CE2}</Project>
+      <Name>compile_MatrixBase_cast</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_col.vcxproj">
+      <Project>{5F574892-E53F-391E-9A37-0D71174B57F6}</Project>
+      <Name>compile_MatrixBase_col</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_colwise.vcxproj">
+      <Project>{A9D7496A-FB62-3AD7-A4C4-8A845045FDEE}</Project>
+      <Name>compile_MatrixBase_colwise</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_computeInverseAndDetWithCheck.vcxproj">
+      <Project>{9C4959C6-00D3-3376-8AB4-21919ECD80E3}</Project>
+      <Name>compile_MatrixBase_computeInverseAndDetWithCheck</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_computeInverseWithCheck.vcxproj">
+      <Project>{7EBAAFC4-D0A1-30AB-8839-BF38BEBD58E0}</Project>
+      <Name>compile_MatrixBase_computeInverseWithCheck</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_cwiseAbs.vcxproj">
+      <Project>{5682E8E6-EF7B-3C58-B25E-F9BB67BCCCC1}</Project>
+      <Name>compile_MatrixBase_cwiseAbs</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_cwiseAbs2.vcxproj">
+      <Project>{DF20FA67-80AB-342F-BBFE-6833FA9E5FEE}</Project>
+      <Name>compile_MatrixBase_cwiseAbs2</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_cwiseArg.vcxproj">
+      <Project>{684BBD7B-B8C3-3247-8D9E-902E5CC231FA}</Project>
+      <Name>compile_MatrixBase_cwiseArg</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_cwiseEqual.vcxproj">
+      <Project>{93F3FA05-70A3-371D-9700-ABBE1F32D665}</Project>
+      <Name>compile_MatrixBase_cwiseEqual</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_cwiseInverse.vcxproj">
+      <Project>{58CDCE26-1758-3A08-BDEA-4C7A561506E8}</Project>
+      <Name>compile_MatrixBase_cwiseInverse</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_cwiseMax.vcxproj">
+      <Project>{F1D88AFB-E3A5-3298-984E-A5E75DAE18FC}</Project>
+      <Name>compile_MatrixBase_cwiseMax</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_cwiseMin.vcxproj">
+      <Project>{BCC1DB73-3555-308A-BB7C-EF097459D8B4}</Project>
+      <Name>compile_MatrixBase_cwiseMin</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_cwiseNotEqual.vcxproj">
+      <Project>{4305801E-E55E-3F38-B3EB-BAB3FD38A2F1}</Project>
+      <Name>compile_MatrixBase_cwiseNotEqual</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_cwiseProduct.vcxproj">
+      <Project>{D5BE7996-970F-3972-9E16-1D4A7F74C2A3}</Project>
+      <Name>compile_MatrixBase_cwiseProduct</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_cwiseQuotient.vcxproj">
+      <Project>{69FD4E5D-C8B6-37C1-9E73-2638ECF8B4F7}</Project>
+      <Name>compile_MatrixBase_cwiseQuotient</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_cwiseSign.vcxproj">
+      <Project>{861B44A9-A609-3D50-B6D7-C48279A4FF6D}</Project>
+      <Name>compile_MatrixBase_cwiseSign</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_cwiseSqrt.vcxproj">
+      <Project>{ABAB35E4-70C7-35A2-9A1E-B22F5C80581B}</Project>
+      <Name>compile_MatrixBase_cwiseSqrt</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_diagonal.vcxproj">
+      <Project>{C0AEEE11-3DE2-365A-B6DD-56DE13580612}</Project>
+      <Name>compile_MatrixBase_diagonal</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_diagonal_int.vcxproj">
+      <Project>{DA904457-C20F-334F-853C-B79DC25A7FCB}</Project>
+      <Name>compile_MatrixBase_diagonal_int</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_diagonal_template_int.vcxproj">
+      <Project>{A6BD2AD4-F3D0-3AE4-9055-98AF5E460146}</Project>
+      <Name>compile_MatrixBase_diagonal_template_int</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_eigenvalues.vcxproj">
+      <Project>{49F5CB06-9AFA-3D83-BB95-056030CE10B4}</Project>
+      <Name>compile_MatrixBase_eigenvalues</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_end_int.vcxproj">
+      <Project>{521EE914-8872-3FC5-BE69-4237BC9A232C}</Project>
+      <Name>compile_MatrixBase_end_int</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_eval.vcxproj">
+      <Project>{E927CA6F-D9C1-3E3E-B218-C8AF71565CFD}</Project>
+      <Name>compile_MatrixBase_eval</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_fixedBlock_int_int.vcxproj">
+      <Project>{F91A0DB7-B080-3825-954A-335D729C0B5C}</Project>
+      <Name>compile_MatrixBase_fixedBlock_int_int</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_hnormalized.vcxproj">
+      <Project>{1D31164E-06AC-37D3-8A6B-1A204D3CBDF0}</Project>
+      <Name>compile_MatrixBase_hnormalized</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_homogeneous.vcxproj">
+      <Project>{A2CB487D-82D3-33AC-924A-B18F8692FF57}</Project>
+      <Name>compile_MatrixBase_homogeneous</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_identity.vcxproj">
+      <Project>{9B6535B9-89FF-3300-A19F-64B8B6AD6AA6}</Project>
+      <Name>compile_MatrixBase_identity</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_identity_int_int.vcxproj">
+      <Project>{B825FD50-86D7-37A0-9471-EC50C43B5098}</Project>
+      <Name>compile_MatrixBase_identity_int_int</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_inverse.vcxproj">
+      <Project>{B925DCF5-6465-3C37-B806-6E09ED4E230A}</Project>
+      <Name>compile_MatrixBase_inverse</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_isDiagonal.vcxproj">
+      <Project>{AAB2AE33-14EE-3D71-A620-970C0D68DF2A}</Project>
+      <Name>compile_MatrixBase_isDiagonal</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_isIdentity.vcxproj">
+      <Project>{3A1FCD8E-7E9F-340A-8122-DF422DC63736}</Project>
+      <Name>compile_MatrixBase_isIdentity</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_isOnes.vcxproj">
+      <Project>{1EC17A54-5C41-376A-B941-D2581822C343}</Project>
+      <Name>compile_MatrixBase_isOnes</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_isOrthogonal.vcxproj">
+      <Project>{FD46B154-03A3-3605-A935-AC86FF527AC0}</Project>
+      <Name>compile_MatrixBase_isOrthogonal</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_isUnitary.vcxproj">
+      <Project>{11867B35-59FB-3279-BACC-33FC69FE0E67}</Project>
+      <Name>compile_MatrixBase_isUnitary</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_isZero.vcxproj">
+      <Project>{991B35F6-F7F0-3EA3-A860-E1128B576227}</Project>
+      <Name>compile_MatrixBase_isZero</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_leftCols_int.vcxproj">
+      <Project>{3A36DFC8-7CFB-3104-AC97-0BE9D30172A6}</Project>
+      <Name>compile_MatrixBase_leftCols_int</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_noalias.vcxproj">
+      <Project>{6C252B4E-EEE3-34F8-B4E4-1ECACA22F760}</Project>
+      <Name>compile_MatrixBase_noalias</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_ones.vcxproj">
+      <Project>{1603BBCC-9D08-35AA-B226-E3B6DA1FFE81}</Project>
+      <Name>compile_MatrixBase_ones</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_ones_int.vcxproj">
+      <Project>{81E2C087-3A0A-3C33-94BA-F2DD534E6C7C}</Project>
+      <Name>compile_MatrixBase_ones_int</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_ones_int_int.vcxproj">
+      <Project>{13E70E51-9ECB-3E3B-93CA-203164B1CD3C}</Project>
+      <Name>compile_MatrixBase_ones_int_int</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_operatorNorm.vcxproj">
+      <Project>{B9174069-5088-3150-A863-FBF985FE4324}</Project>
+      <Name>compile_MatrixBase_operatorNorm</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_prod.vcxproj">
+      <Project>{FB4092FC-C017-3622-BA24-E8833FDFC5AB}</Project>
+      <Name>compile_MatrixBase_prod</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_random.vcxproj">
+      <Project>{53A7811A-42EF-35EC-AFC1-B458848184FD}</Project>
+      <Name>compile_MatrixBase_random</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_random_int.vcxproj">
+      <Project>{6AB7FC6D-607F-3176-B58A-989E3696D1A3}</Project>
+      <Name>compile_MatrixBase_random_int</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_random_int_int.vcxproj">
+      <Project>{356CE0E8-23CA-3262-ADB7-BFB904C024B7}</Project>
+      <Name>compile_MatrixBase_random_int_int</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_replicate.vcxproj">
+      <Project>{6FBDC4F9-F969-3D09-B7F9-1DC0CDE305BD}</Project>
+      <Name>compile_MatrixBase_replicate</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_replicate_int_int.vcxproj">
+      <Project>{C573F685-3CC9-377D-820D-2F97556C433A}</Project>
+      <Name>compile_MatrixBase_replicate_int_int</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_reshaped_auto.vcxproj">
+      <Project>{BB29A1DC-997E-36C1-9DAA-89B6792B076A}</Project>
+      <Name>compile_MatrixBase_reshaped_auto</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_reshaped_fixed.vcxproj">
+      <Project>{1B767BDF-D5EA-3389-84D7-934F9379A92B}</Project>
+      <Name>compile_MatrixBase_reshaped_fixed</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_reshaped_int_int.vcxproj">
+      <Project>{1C15CC1E-D12D-3D60-9E24-14F50B1E7CEC}</Project>
+      <Name>compile_MatrixBase_reshaped_int_int</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_reshaped_to_vector.vcxproj">
+      <Project>{C9B76C7E-359F-36D5-8968-62201C4944E0}</Project>
+      <Name>compile_MatrixBase_reshaped_to_vector</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_reverse.vcxproj">
+      <Project>{19F123CA-739D-362B-A71B-67746B0423DB}</Project>
+      <Name>compile_MatrixBase_reverse</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_rightCols_int.vcxproj">
+      <Project>{5537CB81-F15D-31B4-B661-45D9106FD646}</Project>
+      <Name>compile_MatrixBase_rightCols_int</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_row.vcxproj">
+      <Project>{3CF53B0F-A4FF-30DF-9F92-3618C886C48A}</Project>
+      <Name>compile_MatrixBase_row</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_rowwise.vcxproj">
+      <Project>{7C4AD223-0EF3-3473-996F-8C064BFAE94E}</Project>
+      <Name>compile_MatrixBase_rowwise</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_segment_int_int.vcxproj">
+      <Project>{EA564BCF-7DA7-3E7B-9098-E3D3F20F2D37}</Project>
+      <Name>compile_MatrixBase_segment_int_int</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_select.vcxproj">
+      <Project>{2A772EE4-8C0D-3545-A16C-CCCF5D10FE3B}</Project>
+      <Name>compile_MatrixBase_select</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_selfadjointView.vcxproj">
+      <Project>{326EAE61-DE69-3CED-872D-220D1CB27429}</Project>
+      <Name>compile_MatrixBase_selfadjointView</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_set.vcxproj">
+      <Project>{C6ED2CAB-C617-346A-98E4-D7E589415A46}</Project>
+      <Name>compile_MatrixBase_set</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_setIdentity.vcxproj">
+      <Project>{6EB7A0BF-DA76-3D3C-88E0-192E7E9601A2}</Project>
+      <Name>compile_MatrixBase_setIdentity</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_setOnes.vcxproj">
+      <Project>{F75EDC0B-BBB7-3575-8570-0ECF7AA80E6D}</Project>
+      <Name>compile_MatrixBase_setOnes</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_setRandom.vcxproj">
+      <Project>{342DE74D-AC1F-3DD6-9385-DEFEBE2F5112}</Project>
+      <Name>compile_MatrixBase_setRandom</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_setZero.vcxproj">
+      <Project>{DCDEFBDC-566A-346F-ADD4-262CA05CB396}</Project>
+      <Name>compile_MatrixBase_setZero</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_start_int.vcxproj">
+      <Project>{D98272A4-6940-3093-B4E5-379AAD9BA449}</Project>
+      <Name>compile_MatrixBase_start_int</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_template_int_bottomRows.vcxproj">
+      <Project>{E44BA457-53CE-3872-BE92-742500B51EC7}</Project>
+      <Name>compile_MatrixBase_template_int_bottomRows</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_template_int_end.vcxproj">
+      <Project>{CCA2DE82-50EA-3BC2-83B0-3FEE999994A0}</Project>
+      <Name>compile_MatrixBase_template_int_end</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_template_int_int_block_int_int_int_int.vcxproj">
+      <Project>{65D17326-7368-372A-B0D8-79C6BC3FAC94}</Project>
+      <Name>compile_MatrixBase_template_int_int_block_int_int_int_int</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_template_int_int_bottomLeftCorner.vcxproj">
+      <Project>{8463E832-B53C-3895-9A89-F5927F6B5FD1}</Project>
+      <Name>compile_MatrixBase_template_int_int_bottomLeftCorner</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_template_int_int_bottomLeftCorner_int_int.vcxproj">
+      <Project>{D21A8B4A-711C-3DD3-A535-752B93BE92C2}</Project>
+      <Name>compile_MatrixBase_template_int_int_bottomLeftCorner_int_int</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_template_int_int_bottomRightCorner.vcxproj">
+      <Project>{CF5671C2-23A8-37EB-8DC5-901D7CBBDB41}</Project>
+      <Name>compile_MatrixBase_template_int_int_bottomRightCorner</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_template_int_int_bottomRightCorner_int_int.vcxproj">
+      <Project>{7A0DA462-CB85-313A-9B3D-606AF13BCC2D}</Project>
+      <Name>compile_MatrixBase_template_int_int_bottomRightCorner_int_int</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_template_int_int_topLeftCorner.vcxproj">
+      <Project>{46F8D95F-8AE4-372B-AC81-8DEB67DF2299}</Project>
+      <Name>compile_MatrixBase_template_int_int_topLeftCorner</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_template_int_int_topLeftCorner_int_int.vcxproj">
+      <Project>{1377A9DC-680E-3A90-BCE1-63D2EDF8FCEB}</Project>
+      <Name>compile_MatrixBase_template_int_int_topLeftCorner_int_int</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_template_int_int_topRightCorner.vcxproj">
+      <Project>{A7E3850F-31F7-3A42-BB97-E295F312ADFE}</Project>
+      <Name>compile_MatrixBase_template_int_int_topRightCorner</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_template_int_int_topRightCorner_int_int.vcxproj">
+      <Project>{65CF53F4-1073-3765-995C-886CEEB3B241}</Project>
+      <Name>compile_MatrixBase_template_int_int_topRightCorner_int_int</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_template_int_leftCols.vcxproj">
+      <Project>{A584B8D4-6533-3586-8CE9-30752218D8F9}</Project>
+      <Name>compile_MatrixBase_template_int_leftCols</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_template_int_rightCols.vcxproj">
+      <Project>{A3FCCC1B-2E3E-3BE9-8979-00F7A78C70E1}</Project>
+      <Name>compile_MatrixBase_template_int_rightCols</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_template_int_segment.vcxproj">
+      <Project>{C9C672E9-72D6-3A07-80EE-8BC3109F1565}</Project>
+      <Name>compile_MatrixBase_template_int_segment</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_template_int_start.vcxproj">
+      <Project>{7D4CEA9C-1508-3C62-BC96-533505B8B88B}</Project>
+      <Name>compile_MatrixBase_template_int_start</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_template_int_topRows.vcxproj">
+      <Project>{B7D2DD7F-570F-39DA-8E83-1B49A0693212}</Project>
+      <Name>compile_MatrixBase_template_int_topRows</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_topLeftCorner_int_int.vcxproj">
+      <Project>{6324182A-036A-3C93-9FC7-FB469AC4C75B}</Project>
+      <Name>compile_MatrixBase_topLeftCorner_int_int</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_topRightCorner_int_int.vcxproj">
+      <Project>{A035E252-02AA-3DDA-8A88-FEEB42FDF59E}</Project>
+      <Name>compile_MatrixBase_topRightCorner_int_int</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_topRows_int.vcxproj">
+      <Project>{A20E2E4C-AC22-3E56-994E-EDC958065377}</Project>
+      <Name>compile_MatrixBase_topRows_int</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_transpose.vcxproj">
+      <Project>{47EDF80B-06C8-3470-904E-9B885489D98B}</Project>
+      <Name>compile_MatrixBase_transpose</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_triangularView.vcxproj">
+      <Project>{B8187795-0B59-38E8-B052-2E55B267931A}</Project>
+      <Name>compile_MatrixBase_triangularView</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_zero.vcxproj">
+      <Project>{0AAA21EA-EB55-3F59-98CF-026FBEA8D9BB}</Project>
+      <Name>compile_MatrixBase_zero</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_zero_int.vcxproj">
+      <Project>{F0871306-7468-35C5-AE24-AD0FD7FFFD24}</Project>
+      <Name>compile_MatrixBase_zero_int</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_MatrixBase_zero_int_int.vcxproj">
+      <Project>{4778E93F-B275-3BBB-BECE-000FA2071826}</Project>
+      <Name>compile_MatrixBase_zero_int_int</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Matrix_Map_stride.vcxproj">
+      <Project>{4C70D5C0-0088-3B77-945D-8FB23203E20D}</Project>
+      <Name>compile_Matrix_Map_stride</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Matrix_resize_NoChange_int.vcxproj">
+      <Project>{88BE9C89-80DE-356F-8239-89CB9B27E8ED}</Project>
+      <Name>compile_Matrix_resize_NoChange_int</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Matrix_resize_int.vcxproj">
+      <Project>{2938D62F-72D4-347D-AE2D-7C81B8BCB064}</Project>
+      <Name>compile_Matrix_resize_int</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Matrix_resize_int_NoChange.vcxproj">
+      <Project>{1F30DC30-D187-3D03-914C-C26EE70D12A3}</Project>
+      <Name>compile_Matrix_resize_int_NoChange</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Matrix_resize_int_int.vcxproj">
+      <Project>{45DDF512-FECC-3F19-A8E7-B195C28A6DCE}</Project>
+      <Name>compile_Matrix_resize_int_int</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Matrix_setConstant_int.vcxproj">
+      <Project>{CA9E7656-E81F-31BB-A6DF-1437BD2F1CD7}</Project>
+      <Name>compile_Matrix_setConstant_int</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Matrix_setConstant_int_int.vcxproj">
+      <Project>{3BA31A01-F718-389A-A355-6BC9C984E971}</Project>
+      <Name>compile_Matrix_setConstant_int_int</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Matrix_setIdentity_int_int.vcxproj">
+      <Project>{393E6B15-2D5F-32D6-8F51-B647494A8C59}</Project>
+      <Name>compile_Matrix_setIdentity_int_int</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Matrix_setOnes_int.vcxproj">
+      <Project>{884617BE-D74F-3360-977F-1FD6087B6F47}</Project>
+      <Name>compile_Matrix_setOnes_int</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Matrix_setOnes_int_int.vcxproj">
+      <Project>{963FA90C-F485-3472-B803-4B5C2C10B685}</Project>
+      <Name>compile_Matrix_setOnes_int_int</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Matrix_setRandom_int.vcxproj">
+      <Project>{C219F297-E1FD-3CA3-8C9D-40AFEB30C7BA}</Project>
+      <Name>compile_Matrix_setRandom_int</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Matrix_setRandom_int_int.vcxproj">
+      <Project>{4AB20FCC-FD83-3945-B9D4-5011BEB16B64}</Project>
+      <Name>compile_Matrix_setRandom_int_int</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Matrix_setZero_int.vcxproj">
+      <Project>{C2AB5D12-D2FF-3826-B445-1355B6F74953}</Project>
+      <Name>compile_Matrix_setZero_int</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Matrix_setZero_int_int.vcxproj">
+      <Project>{E936D7BD-AC91-3646-9377-E013F68673B8}</Project>
+      <Name>compile_Matrix_setZero_int_int</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_PartialPivLU_solve.vcxproj">
+      <Project>{187C7AE8-38E7-3643-BE7C-A28360995D45}</Project>
+      <Name>compile_PartialPivLU_solve</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_PartialRedux_count.vcxproj">
+      <Project>{1D04FC25-2AD7-3902-B427-22FE1F53AA18}</Project>
+      <Name>compile_PartialRedux_count</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_PartialRedux_maxCoeff.vcxproj">
+      <Project>{E2314D1C-AD94-30B2-8DD1-182752002ED2}</Project>
+      <Name>compile_PartialRedux_maxCoeff</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_PartialRedux_minCoeff.vcxproj">
+      <Project>{12582E04-144C-3282-B8E5-44B109B6399F}</Project>
+      <Name>compile_PartialRedux_minCoeff</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_PartialRedux_norm.vcxproj">
+      <Project>{4459B930-8856-3665-9714-CA921E412516}</Project>
+      <Name>compile_PartialRedux_norm</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_PartialRedux_prod.vcxproj">
+      <Project>{D30064A7-53DB-3C4D-AC82-A4CC86F2769F}</Project>
+      <Name>compile_PartialRedux_prod</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_PartialRedux_squaredNorm.vcxproj">
+      <Project>{E134FEC2-3480-35BC-91F9-3F4E1FB4BF7E}</Project>
+      <Name>compile_PartialRedux_squaredNorm</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_PartialRedux_sum.vcxproj">
+      <Project>{6FEB44B5-343C-3198-B355-43100CDA2015}</Project>
+      <Name>compile_PartialRedux_sum</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_RealQZ_compute.vcxproj">
+      <Project>{7F6E8DFA-78DC-388D-A718-9D5614D89223}</Project>
+      <Name>compile_RealQZ_compute</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_RealSchur_RealSchur_MatrixType.vcxproj">
+      <Project>{93D0BA62-24A6-3433-AF54-65D8F91BB514}</Project>
+      <Name>compile_RealSchur_RealSchur_MatrixType</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_RealSchur_compute.vcxproj">
+      <Project>{0E4B562E-1BDC-3309-83A6-905AE6DF59C3}</Project>
+      <Name>compile_RealSchur_compute</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_SelfAdjointEigenSolver_SelfAdjointEigenSolver.vcxproj">
+      <Project>{E1C45A1A-E619-385C-8D79-D199C21B421E}</Project>
+      <Name>compile_SelfAdjointEigenSolver_SelfAdjointEigenSolver</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_SelfAdjointEigenSolver_SelfAdjointEigenSolver_MatrixType.vcxproj">
+      <Project>{397F04FA-FE95-31D6-A955-A30EA230FD47}</Project>
+      <Name>compile_SelfAdjointEigenSolver_SelfAdjointEigenSolver_MatrixType</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_SelfAdjointEigenSolver_SelfAdjointEigenSolver_MatrixType2.vcxproj">
+      <Project>{3802CAA4-2E2A-3D68-9804-3DD8DE1E891C}</Project>
+      <Name>compile_SelfAdjointEigenSolver_SelfAdjointEigenSolver_MatrixType2</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_SelfAdjointEigenSolver_compute_MatrixType.vcxproj">
+      <Project>{6251886B-B282-3858-AD24-02736B716000}</Project>
+      <Name>compile_SelfAdjointEigenSolver_compute_MatrixType</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_SelfAdjointEigenSolver_compute_MatrixType2.vcxproj">
+      <Project>{42C9FFBD-C81D-3466-9F65-9513B1ECAE2A}</Project>
+      <Name>compile_SelfAdjointEigenSolver_compute_MatrixType2</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_SelfAdjointEigenSolver_eigenvalues.vcxproj">
+      <Project>{0BED78BE-BDD6-3162-AA78-419A9120051B}</Project>
+      <Name>compile_SelfAdjointEigenSolver_eigenvalues</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_SelfAdjointEigenSolver_eigenvectors.vcxproj">
+      <Project>{7DCFF34A-175C-37FB-A946-49A5F8E6102F}</Project>
+      <Name>compile_SelfAdjointEigenSolver_eigenvectors</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_SelfAdjointEigenSolver_operatorInverseSqrt.vcxproj">
+      <Project>{C89BEA80-0769-3C6B-9CDF-51F1AB22D0F1}</Project>
+      <Name>compile_SelfAdjointEigenSolver_operatorInverseSqrt</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_SelfAdjointEigenSolver_operatorSqrt.vcxproj">
+      <Project>{421AE732-9A67-3B7D-BA31-F76F783A0FA6}</Project>
+      <Name>compile_SelfAdjointEigenSolver_operatorSqrt</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_SelfAdjointView_eigenvalues.vcxproj">
+      <Project>{44164ED0-3D44-3087-9C91-629D77935673}</Project>
+      <Name>compile_SelfAdjointView_eigenvalues</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_SelfAdjointView_operatorNorm.vcxproj">
+      <Project>{E72FB3E5-85CD-3CC0-9F6A-1AE6737E9DEB}</Project>
+      <Name>compile_SelfAdjointView_operatorNorm</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Slicing_arrayexpr.vcxproj">
+      <Project>{96744EB1-C583-39F8-B3C7-852010D57964}</Project>
+      <Name>compile_Slicing_arrayexpr</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_SparseMatrix_coeffs.vcxproj">
+      <Project>{39E0B105-83C9-3728-98A4-13667C3451AC}</Project>
+      <Name>compile_SparseMatrix_coeffs</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_TopicAliasing_block.vcxproj">
+      <Project>{94818976-CD34-36CF-9390-B8AD2DFEA580}</Project>
+      <Name>compile_TopicAliasing_block</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_TopicAliasing_block_correct.vcxproj">
+      <Project>{C86FCD5A-150C-3750-A79F-7561FA7222AD}</Project>
+      <Name>compile_TopicAliasing_block_correct</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_TopicAliasing_cwise.vcxproj">
+      <Project>{1417CE7E-5D94-382E-A42B-14DDF0F59753}</Project>
+      <Name>compile_TopicAliasing_cwise</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_TopicAliasing_mult1.vcxproj">
+      <Project>{009C02ED-E48B-336F-A4C3-39D05D30ED56}</Project>
+      <Name>compile_TopicAliasing_mult1</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_TopicAliasing_mult2.vcxproj">
+      <Project>{585FE3E4-6003-34FB-98F9-58DE72AF0D9C}</Project>
+      <Name>compile_TopicAliasing_mult2</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_TopicAliasing_mult3.vcxproj">
+      <Project>{7DFFFAAC-CB2C-335D-9DD4-BB5E96B5BC85}</Project>
+      <Name>compile_TopicAliasing_mult3</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_TopicAliasing_mult4.vcxproj">
+      <Project>{D291F04C-4CCB-3947-9F6C-1DEA9A273670}</Project>
+      <Name>compile_TopicAliasing_mult4</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_TopicAliasing_mult5.vcxproj">
+      <Project>{F7CFF9E9-FFB7-3AC5-86F0-282CBCA3D94E}</Project>
+      <Name>compile_TopicAliasing_mult5</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_TopicStorageOrders_example.vcxproj">
+      <Project>{20DC6E28-CE59-314A-B8EB-16ADA7242055}</Project>
+      <Name>compile_TopicStorageOrders_example</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Triangular_solve.vcxproj">
+      <Project>{F79FD773-5374-3883-8029-CE115C1509C8}</Project>
+      <Name>compile_Triangular_solve</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Tridiagonalization_Tridiagonalization_MatrixType.vcxproj">
+      <Project>{31DC4DBC-F61F-3405-95CD-2B81E50DA2C9}</Project>
+      <Name>compile_Tridiagonalization_Tridiagonalization_MatrixType</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Tridiagonalization_compute.vcxproj">
+      <Project>{6E2692CB-CD2B-3D18-9944-60E3CE3A8B2B}</Project>
+      <Name>compile_Tridiagonalization_compute</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Tridiagonalization_decomposeInPlace.vcxproj">
+      <Project>{E11F9AFC-E382-30C8-A05C-E1AE1C76D1F9}</Project>
+      <Name>compile_Tridiagonalization_decomposeInPlace</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Tridiagonalization_diagonal.vcxproj">
+      <Project>{C18FB0CC-8475-388E-9504-F8DCA7803BF0}</Project>
+      <Name>compile_Tridiagonalization_diagonal</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Tridiagonalization_householderCoefficients.vcxproj">
+      <Project>{23A246BB-FCFF-3456-80D8-5F694C0D700B}</Project>
+      <Name>compile_Tridiagonalization_householderCoefficients</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Tridiagonalization_packedMatrix.vcxproj">
+      <Project>{9FE2F841-A040-3454-9BB6-858D5C5BB819}</Project>
+      <Name>compile_Tridiagonalization_packedMatrix</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Tutorial_AdvancedInitialization_Block.vcxproj">
+      <Project>{D98F86B1-8350-3FE3-9B10-D0D160478853}</Project>
+      <Name>compile_Tutorial_AdvancedInitialization_Block</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Tutorial_AdvancedInitialization_CommaTemporary.vcxproj">
+      <Project>{51FBE96A-26EB-3625-B986-97DBC2B14A3F}</Project>
+      <Name>compile_Tutorial_AdvancedInitialization_CommaTemporary</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Tutorial_AdvancedInitialization_Join.vcxproj">
+      <Project>{F10F6BA2-C3BA-312D-8243-F23623298F1C}</Project>
+      <Name>compile_Tutorial_AdvancedInitialization_Join</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Tutorial_AdvancedInitialization_LinSpaced.vcxproj">
+      <Project>{9C3429AF-0C8F-3F40-9473-5E2093D47760}</Project>
+      <Name>compile_Tutorial_AdvancedInitialization_LinSpaced</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Tutorial_AdvancedInitialization_ThreeWays.vcxproj">
+      <Project>{DB8B893B-1D6A-32B0-8937-AE614D872591}</Project>
+      <Name>compile_Tutorial_AdvancedInitialization_ThreeWays</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Tutorial_AdvancedInitialization_Zero.vcxproj">
+      <Project>{2A69DA7F-426F-36AB-AA18-D564BA706A66}</Project>
+      <Name>compile_Tutorial_AdvancedInitialization_Zero</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Tutorial_Map_rowmajor.vcxproj">
+      <Project>{CFF1D6AA-EB2B-30B1-880C-C2C8877A4108}</Project>
+      <Name>compile_Tutorial_Map_rowmajor</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Tutorial_Map_using.vcxproj">
+      <Project>{44B76451-A44E-3403-9669-C3427706829C}</Project>
+      <Name>compile_Tutorial_Map_using</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Tutorial_ReshapeMat2Mat.vcxproj">
+      <Project>{DB62F0A1-9A38-35AB-995F-1A34B85886BD}</Project>
+      <Name>compile_Tutorial_ReshapeMat2Mat</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Tutorial_ReshapeMat2Vec.vcxproj">
+      <Project>{13DE7FCA-4470-38C9-8876-D06C65643B98}</Project>
+      <Name>compile_Tutorial_ReshapeMat2Vec</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Tutorial_SlicingCol.vcxproj">
+      <Project>{22D675A3-173E-3815-BFAE-D640B531CF5F}</Project>
+      <Name>compile_Tutorial_SlicingCol</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Tutorial_SlicingVec.vcxproj">
+      <Project>{0D816287-EE1A-3D5B-9E66-6D519DB7A465}</Project>
+      <Name>compile_Tutorial_SlicingVec</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Tutorial_commainit_01.vcxproj">
+      <Project>{1BF39CCF-DBF4-3E2B-A959-8FE08D10A5D2}</Project>
+      <Name>compile_Tutorial_commainit_01</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Tutorial_commainit_01b.vcxproj">
+      <Project>{606E6CD1-0DC6-3E11-9EBC-030FD0533E88}</Project>
+      <Name>compile_Tutorial_commainit_01b</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Tutorial_commainit_02.vcxproj">
+      <Project>{E3653E65-0DC1-308B-BF68-C1387F3BD877}</Project>
+      <Name>compile_Tutorial_commainit_02</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Tutorial_reshaped_vs_resize_1.vcxproj">
+      <Project>{F4E98F1F-B8A4-3E60-9B71-1443772C47BA}</Project>
+      <Name>compile_Tutorial_reshaped_vs_resize_1</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Tutorial_reshaped_vs_resize_2.vcxproj">
+      <Project>{F8593427-7C9E-3E3C-B127-37B809D4FD3D}</Project>
+      <Name>compile_Tutorial_reshaped_vs_resize_2</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Tutorial_solve_matrix_inverse.vcxproj">
+      <Project>{0D765D91-3B80-3CF6-9134-61272CD2D869}</Project>
+      <Name>compile_Tutorial_solve_matrix_inverse</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Tutorial_solve_multiple_rhs.vcxproj">
+      <Project>{4B20A0AA-3890-3043-A908-05F980B07B72}</Project>
+      <Name>compile_Tutorial_solve_multiple_rhs</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Tutorial_solve_reuse_decomposition.vcxproj">
+      <Project>{D95BEB2C-366A-3330-9BA4-84A78E37AA70}</Project>
+      <Name>compile_Tutorial_solve_reuse_decomposition</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Tutorial_solve_singular.vcxproj">
+      <Project>{2023C6D9-004D-3E1E-97AA-3A6C54DBF4CA}</Project>
+      <Name>compile_Tutorial_solve_singular</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Tutorial_solve_triangular.vcxproj">
+      <Project>{CA044C3A-31B8-3755-ABFC-BCCAB6E62A81}</Project>
+      <Name>compile_Tutorial_solve_triangular</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Tutorial_solve_triangular_inplace.vcxproj">
+      <Project>{45170E95-4B16-3F35-8FC7-0877C8925B1B}</Project>
+      <Name>compile_Tutorial_solve_triangular_inplace</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Tutorial_std_sort.vcxproj">
+      <Project>{A8B28918-280C-3BE9-8627-46D83AB8000E}</Project>
+      <Name>compile_Tutorial_std_sort</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_VectorwiseOp_homogeneous.vcxproj">
+      <Project>{A6914FC8-8625-3E83-B7D6-E5F7F9DA89F5}</Project>
+      <Name>compile_VectorwiseOp_homogeneous</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_Vectorwise_reverse.vcxproj">
+      <Project>{121F78C8-8955-3741-9E56-ABA9E48F3972}</Project>
+      <Name>compile_Vectorwise_reverse</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_class_FullPivLU.vcxproj">
+      <Project>{6843965F-D88C-3E95-93B3-54CFB0E35E95}</Project>
+      <Name>compile_class_FullPivLU</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_tut_arithmetic_redux_minmax.vcxproj">
+      <Project>{C7AA7308-4522-34BE-93F0-1BB037FCE96A}</Project>
+      <Name>compile_tut_arithmetic_redux_minmax</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_tut_arithmetic_transpose_aliasing.vcxproj">
+      <Project>{6206F8C9-B792-36EE-8517-E195323AC0B6}</Project>
+      <Name>compile_tut_arithmetic_transpose_aliasing</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_tut_arithmetic_transpose_conjugate.vcxproj">
+      <Project>{9123D3A1-F810-3777-BDD3-B6C2483EF44A}</Project>
+      <Name>compile_tut_arithmetic_transpose_conjugate</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_tut_arithmetic_transpose_inplace.vcxproj">
+      <Project>{320F4DA9-9FC6-385A-B917-2B8BAF415E0D}</Project>
+      <Name>compile_tut_arithmetic_transpose_inplace</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\doc\snippets\compile_tut_matrix_assignment_resizing.vcxproj">
+      <Project>{4FEE0887-740F-3D7F-9464-05014E36BAFA}</Project>
+      <Name>compile_tut_matrix_assignment_resizing</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

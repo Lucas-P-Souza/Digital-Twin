@@ -1,0 +1,226 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <PreferredToolArchitecture>x64</PreferredToolArchitecture>
+  </PropertyGroup>
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="MinSizeRel|x64">
+      <Configuration>MinSizeRel</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="RelWithDebInfo|x64">
+      <Configuration>RelWithDebInfo</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{AC50490D-8A11-36BE-8353-9F2B834E138A}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <WindowsTargetPlatformVersion>10.0.26100.0</WindowsTargetPlatformVersion>
+    <Platform>x64</Platform>
+    <ProjectName>qr</ProjectName>
+    <VCProjectUpgraderObjectName>NoUpgrade</VCProjectUpgraderObjectName>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Utility</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Utility</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'" Label="Configuration">
+    <ConfigurationType>Utility</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'" Label="Configuration">
+    <ConfigurationType>Utility</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup>
+    <_ProjectFileVersion>10.0.20506.1</_ProjectFileVersion>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">$(Platform)\$(Configuration)\$(ProjectName)\</IntDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='Release|x64'">$(Platform)\$(Configuration)\$(ProjectName)\</IntDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">$(Platform)\$(Configuration)\$(ProjectName)\</IntDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">$(Platform)\$(Configuration)\$(ProjectName)\</IntDir>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Midl>
+      <AdditionalIncludeDirectories>C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Midl>
+      <AdditionalIncludeDirectories>C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">
+    <Midl>
+      <AdditionalIncludeDirectories>C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">
+    <Midl>
+      <AdditionalIncludeDirectories>C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <CustomBuild Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-src\test\CMakeLists.txt">
+      <UseUtf8Encoding>Always</UseUtf8Encoding>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Building Custom Rule C:/Users/lucas/OneDrive/Documentos/ENIB/digital_twin/src/back_end/fem/c++/build/_deps/eigen-src/test/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SC:/Users/lucas/OneDrive/Documentos/ENIB/digital_twin/src/back_end/fem/c++ -BC:/Users/lucas/OneDrive/Documentos/ENIB/digital_twin/src/back_end/fem/c++/build --check-stamp-file C:/Users/lucas/OneDrive/Documentos/ENIB/digital_twin/src/back_end/fem/c++/build/_deps/eigen-build/test/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:\Program Files\CMake\share\cmake-4.1\Modules\CMakeFindDependencyMacro.cmake;C:\Program Files\CMake\share\cmake-4.1\Modules\CMakePushCheckState.cmake;C:\Program Files\CMake\share\cmake-4.1\Modules\CheckCSourceCompiles.cmake;C:\Program Files\CMake\share\cmake-4.1\Modules\CheckCXXSourceCompiles.cmake;C:\Program Files\CMake\share\cmake-4.1\Modules\CheckCXXSymbolExists.cmake;C:\Program Files\CMake\share\cmake-4.1\Modules\CheckFortranFunctionExists.cmake;C:\Program Files\CMake\share\cmake-4.1\Modules\CheckFunctionExists.cmake;C:\Program Files\CMake\share\cmake-4.1\Modules\CheckIncludeFile.cmake;C:\Program Files\CMake\share\cmake-4.1\Modules\CheckLanguage.cmake;C:\Program Files\CMake\share\cmake-4.1\Modules\CheckLibraryExists.cmake;C:\Program Files\CMake\share\cmake-4.1\Modules\CheckSourceCompiles.cmake;C:\Program Files\CMake\share\cmake-4.1\Modules\CheckStructHasMember.cmake;C:\Program Files\CMake\share\cmake-4.1\Modules\FindBoost.cmake;C:\Program Files\CMake\share\cmake-4.1\Modules\FindPackageHandleStandardArgs.cmake;C:\Program Files\CMake\share\cmake-4.1\Modules\FindPackageMessage.cmake;C:\Program Files\CMake\share\cmake-4.1\Modules\FindPkgConfig.cmake;C:\Program Files\CMake\share\cmake-4.1\Modules\FindQt4.cmake;C:\Program Files\CMake\share\cmake-4.1\Modules\FindThreads.cmake;C:\Program Files\CMake\share\cmake-4.1\Modules\Internal\CheckSourceCompiles.cmake;C:\Program Files\CMake\share\cmake-4.1\Modules\MacroAddFileDependencies.cmake;C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-src\cmake\EigenSmokeTestList.cmake;C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-src\cmake\FindBLAS.cmake;C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-src\cmake\FindCHOLMOD.cmake;C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-src\cmake\FindHWLOC.cmake;C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-src\cmake\FindKLU.cmake;C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-src\cmake\FindLAPACK.cmake;C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-src\cmake\FindPASTIX.cmake;C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-src\cmake\FindSPQR.cmake;C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-src\cmake\FindSuperLU.cmake;C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-src\cmake\FindUMFPACK.cmake;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\test\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</LinkObjects>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Building Custom Rule C:/Users/lucas/OneDrive/Documentos/ENIB/digital_twin/src/back_end/fem/c++/build/_deps/eigen-src/test/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|x64'">setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SC:/Users/lucas/OneDrive/Documentos/ENIB/digital_twin/src/back_end/fem/c++ -BC:/Users/lucas/OneDrive/Documentos/ENIB/digital_twin/src/back_end/fem/c++/build --check-stamp-file C:/Users/lucas/OneDrive/Documentos/ENIB/digital_twin/src/back_end/fem/c++/build/_deps/eigen-build/test/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:\Program Files\CMake\share\cmake-4.1\Modules\CMakeFindDependencyMacro.cmake;C:\Program Files\CMake\share\cmake-4.1\Modules\CMakePushCheckState.cmake;C:\Program Files\CMake\share\cmake-4.1\Modules\CheckCSourceCompiles.cmake;C:\Program Files\CMake\share\cmake-4.1\Modules\CheckCXXSourceCompiles.cmake;C:\Program Files\CMake\share\cmake-4.1\Modules\CheckCXXSymbolExists.cmake;C:\Program Files\CMake\share\cmake-4.1\Modules\CheckFortranFunctionExists.cmake;C:\Program Files\CMake\share\cmake-4.1\Modules\CheckFunctionExists.cmake;C:\Program Files\CMake\share\cmake-4.1\Modules\CheckIncludeFile.cmake;C:\Program Files\CMake\share\cmake-4.1\Modules\CheckLanguage.cmake;C:\Program Files\CMake\share\cmake-4.1\Modules\CheckLibraryExists.cmake;C:\Program Files\CMake\share\cmake-4.1\Modules\CheckSourceCompiles.cmake;C:\Program Files\CMake\share\cmake-4.1\Modules\CheckStructHasMember.cmake;C:\Program Files\CMake\share\cmake-4.1\Modules\FindBoost.cmake;C:\Program Files\CMake\share\cmake-4.1\Modules\FindPackageHandleStandardArgs.cmake;C:\Program Files\CMake\share\cmake-4.1\Modules\FindPackageMessage.cmake;C:\Program Files\CMake\share\cmake-4.1\Modules\FindPkgConfig.cmake;C:\Program Files\CMake\share\cmake-4.1\Modules\FindQt4.cmake;C:\Program Files\CMake\share\cmake-4.1\Modules\FindThreads.cmake;C:\Program Files\CMake\share\cmake-4.1\Modules\Internal\CheckSourceCompiles.cmake;C:\Program Files\CMake\share\cmake-4.1\Modules\MacroAddFileDependencies.cmake;C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-src\cmake\EigenSmokeTestList.cmake;C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-src\cmake\FindBLAS.cmake;C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-src\cmake\FindCHOLMOD.cmake;C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-src\cmake\FindHWLOC.cmake;C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-src\cmake\FindKLU.cmake;C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-src\cmake\FindLAPACK.cmake;C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-src\cmake\FindPASTIX.cmake;C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-src\cmake\FindSPQR.cmake;C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-src\cmake\FindSuperLU.cmake;C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-src\cmake\FindUMFPACK.cmake;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\test\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</LinkObjects>
+      <Message Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">Building Custom Rule C:/Users/lucas/OneDrive/Documentos/ENIB/digital_twin/src/back_end/fem/c++/build/_deps/eigen-src/test/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SC:/Users/lucas/OneDrive/Documentos/ENIB/digital_twin/src/back_end/fem/c++ -BC:/Users/lucas/OneDrive/Documentos/ENIB/digital_twin/src/back_end/fem/c++/build --check-stamp-file C:/Users/lucas/OneDrive/Documentos/ENIB/digital_twin/src/back_end/fem/c++/build/_deps/eigen-build/test/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">C:\Program Files\CMake\share\cmake-4.1\Modules\CMakeFindDependencyMacro.cmake;C:\Program Files\CMake\share\cmake-4.1\Modules\CMakePushCheckState.cmake;C:\Program Files\CMake\share\cmake-4.1\Modules\CheckCSourceCompiles.cmake;C:\Program Files\CMake\share\cmake-4.1\Modules\CheckCXXSourceCompiles.cmake;C:\Program Files\CMake\share\cmake-4.1\Modules\CheckCXXSymbolExists.cmake;C:\Program Files\CMake\share\cmake-4.1\Modules\CheckFortranFunctionExists.cmake;C:\Program Files\CMake\share\cmake-4.1\Modules\CheckFunctionExists.cmake;C:\Program Files\CMake\share\cmake-4.1\Modules\CheckIncludeFile.cmake;C:\Program Files\CMake\share\cmake-4.1\Modules\CheckLanguage.cmake;C:\Program Files\CMake\share\cmake-4.1\Modules\CheckLibraryExists.cmake;C:\Program Files\CMake\share\cmake-4.1\Modules\CheckSourceCompiles.cmake;C:\Program Files\CMake\share\cmake-4.1\Modules\CheckStructHasMember.cmake;C:\Program Files\CMake\share\cmake-4.1\Modules\FindBoost.cmake;C:\Program Files\CMake\share\cmake-4.1\Modules\FindPackageHandleStandardArgs.cmake;C:\Program Files\CMake\share\cmake-4.1\Modules\FindPackageMessage.cmake;C:\Program Files\CMake\share\cmake-4.1\Modules\FindPkgConfig.cmake;C:\Program Files\CMake\share\cmake-4.1\Modules\FindQt4.cmake;C:\Program Files\CMake\share\cmake-4.1\Modules\FindThreads.cmake;C:\Program Files\CMake\share\cmake-4.1\Modules\Internal\CheckSourceCompiles.cmake;C:\Program Files\CMake\share\cmake-4.1\Modules\MacroAddFileDependencies.cmake;C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-src\cmake\EigenSmokeTestList.cmake;C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-src\cmake\FindBLAS.cmake;C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-src\cmake\FindCHOLMOD.cmake;C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-src\cmake\FindHWLOC.cmake;C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-src\cmake\FindKLU.cmake;C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-src\cmake\FindLAPACK.cmake;C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-src\cmake\FindPASTIX.cmake;C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-src\cmake\FindSPQR.cmake;C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-src\cmake\FindSuperLU.cmake;C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-src\cmake\FindUMFPACK.cmake;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\test\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">false</LinkObjects>
+      <Message Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">Building Custom Rule C:/Users/lucas/OneDrive/Documentos/ENIB/digital_twin/src/back_end/fem/c++/build/_deps/eigen-src/test/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SC:/Users/lucas/OneDrive/Documentos/ENIB/digital_twin/src/back_end/fem/c++ -BC:/Users/lucas/OneDrive/Documentos/ENIB/digital_twin/src/back_end/fem/c++/build --check-stamp-file C:/Users/lucas/OneDrive/Documentos/ENIB/digital_twin/src/back_end/fem/c++/build/_deps/eigen-build/test/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">C:\Program Files\CMake\share\cmake-4.1\Modules\CMakeFindDependencyMacro.cmake;C:\Program Files\CMake\share\cmake-4.1\Modules\CMakePushCheckState.cmake;C:\Program Files\CMake\share\cmake-4.1\Modules\CheckCSourceCompiles.cmake;C:\Program Files\CMake\share\cmake-4.1\Modules\CheckCXXSourceCompiles.cmake;C:\Program Files\CMake\share\cmake-4.1\Modules\CheckCXXSymbolExists.cmake;C:\Program Files\CMake\share\cmake-4.1\Modules\CheckFortranFunctionExists.cmake;C:\Program Files\CMake\share\cmake-4.1\Modules\CheckFunctionExists.cmake;C:\Program Files\CMake\share\cmake-4.1\Modules\CheckIncludeFile.cmake;C:\Program Files\CMake\share\cmake-4.1\Modules\CheckLanguage.cmake;C:\Program Files\CMake\share\cmake-4.1\Modules\CheckLibraryExists.cmake;C:\Program Files\CMake\share\cmake-4.1\Modules\CheckSourceCompiles.cmake;C:\Program Files\CMake\share\cmake-4.1\Modules\CheckStructHasMember.cmake;C:\Program Files\CMake\share\cmake-4.1\Modules\FindBoost.cmake;C:\Program Files\CMake\share\cmake-4.1\Modules\FindPackageHandleStandardArgs.cmake;C:\Program Files\CMake\share\cmake-4.1\Modules\FindPackageMessage.cmake;C:\Program Files\CMake\share\cmake-4.1\Modules\FindPkgConfig.cmake;C:\Program Files\CMake\share\cmake-4.1\Modules\FindQt4.cmake;C:\Program Files\CMake\share\cmake-4.1\Modules\FindThreads.cmake;C:\Program Files\CMake\share\cmake-4.1\Modules\Internal\CheckSourceCompiles.cmake;C:\Program Files\CMake\share\cmake-4.1\Modules\MacroAddFileDependencies.cmake;C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-src\cmake\EigenSmokeTestList.cmake;C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-src\cmake\FindBLAS.cmake;C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-src\cmake\FindCHOLMOD.cmake;C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-src\cmake\FindHWLOC.cmake;C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-src\cmake\FindKLU.cmake;C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-src\cmake\FindLAPACK.cmake;C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-src\cmake\FindPASTIX.cmake;C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-src\cmake\FindSPQR.cmake;C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-src\cmake\FindSuperLU.cmake;C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-src\cmake\FindUMFPACK.cmake;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\test\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">false</LinkObjects>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+  </ItemGroup>
+  <ItemGroup />
+  <ItemGroup>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\ZERO_CHECK.vcxproj">
+      <Project>{96DE7771-CEC3-3C32-A449-EC3F054424C3}</Project>
+      <Name>ZERO_CHECK</Name>
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\test\qr_1.vcxproj">
+      <Project>{887F3EBA-7F80-3BF6-9BFF-A107D12A2095}</Project>
+      <Name>qr_1</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\test\qr_10.vcxproj">
+      <Project>{6B6E7E29-7208-3CF8-B8DD-18CA93A14703}</Project>
+      <Name>qr_10</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\test\qr_11.vcxproj">
+      <Project>{B0AD59C0-6B1E-32EA-B7A3-52623C61B8E0}</Project>
+      <Name>qr_11</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\test\qr_12.vcxproj">
+      <Project>{3C052338-76D8-345F-90CE-C1E98A0EEB77}</Project>
+      <Name>qr_12</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\test\qr_2.vcxproj">
+      <Project>{5E43DB83-8673-35F9-86A9-8C6F16AB59C7}</Project>
+      <Name>qr_2</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\test\qr_3.vcxproj">
+      <Project>{E5D1E41C-EA60-3DCD-A3C6-3A0F8C246408}</Project>
+      <Name>qr_3</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\test\qr_4.vcxproj">
+      <Project>{A9C8850A-AAB6-3D60-90C9-BE3E5F4C9FF2}</Project>
+      <Name>qr_4</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\test\qr_5.vcxproj">
+      <Project>{62CADECC-95AD-3524-9F5F-9E8B0FC9921F}</Project>
+      <Name>qr_5</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\test\qr_6.vcxproj">
+      <Project>{BF30E1D4-6747-3A54-94FC-B2BF82D3A498}</Project>
+      <Name>qr_6</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\test\qr_7.vcxproj">
+      <Project>{AAE2FBAA-3FF7-34EC-A32B-3D03E7484335}</Project>
+      <Name>qr_7</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\test\qr_8.vcxproj">
+      <Project>{86A9919C-7A66-383C-90D5-AFDACEE5BD79}</Project>
+      <Name>qr_8</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-build\test\qr_9.vcxproj">
+      <Project>{F7959D1A-7B58-3037-8E7C-7450D385EB96}</Project>
+      <Name>qr_9</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

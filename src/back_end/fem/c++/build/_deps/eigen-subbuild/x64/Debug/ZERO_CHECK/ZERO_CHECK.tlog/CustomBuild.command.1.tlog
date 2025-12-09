@@ -1,0 +1,10 @@
+^C:\USERS\LUCAS\ONEDRIVE\DOCUMENTOS\ENIB\DIGITAL_TWIN\SRC\BACK_END\FEM\C++\BUILD\_DEPS\EIGEN-SUBBUILD\CMAKEFILES\19FFEBF45F1BB104FE12AAC74AE9A06B\GENERATE.STAMP.RULE
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SC:/Users/lucas/OneDrive/Documentos/ENIB/digital_twin/src/back_end/fem/c++/build/_deps/eigen-subbuild -BC:/Users/lucas/OneDrive/Documentos/ENIB/digital_twin/src/back_end/fem/c++/build/_deps/eigen-subbuild --check-stamp-list CMakeFiles/generate.stamp.list --vs-solution-file C:/Users/lucas/OneDrive/Documentos/ENIB/digital_twin/src/back_end/fem/c++/build/_deps/eigen-subbuild/eigen-populate.sln
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

@@ -1,0 +1,1015 @@
+
+---
+events:
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/CMakeDetermineSystem.cmake:212 (message)"
+      - "CMakeLists.txt:17 (project)"
+    message: |
+      The system is: Windows - 10.0.26200 - AMD64
+  -
+    kind: "find-v1"
+    backtrace:
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/CMakeDetermineCompilerId.cmake:462 (find_file)"
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/CMakeDetermineCompilerId.cmake:500 (CMAKE_DETERMINE_COMPILER_ID_WRITE)"
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/CMakeDetermineCompilerId.cmake:8 (CMAKE_DETERMINE_COMPILER_ID_BUILD)"
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/CMakeDetermineFortranCompiler.cmake:190 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:17 (project)"
+    mode: "file"
+    variable: "src_in"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "CMakeFortranCompilerId.F.in"
+    candidate_directories:
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/"
+      - "C:/Users/lucas/OneDrive/Documentos/ENIB/digital_twin/src/back_end/fem/c++/build/_deps/eigen-src/cmake/"
+    found: "C:/Program Files/CMake/share/cmake-4.1/Modules/CMakeFortranCompilerId.F.in"
+    search_context:
+      ENV{PATH}:
+        - "C:\\Python313\\"
+        - "C:\\Python313\\Scripts\\"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\nodejs\\"
+        - "C:\\ProgramData\\chocolatey\\bin"
+        - "C:\\Program Files\\Docker\\Docker\\resources\\bin"
+        - "C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common"
+        - "C:\\msys64\\ucrt64\\bin"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\Program Files\\CMake\\bin"
+        - "C:\\Program Files (x86)\\Windows Kits\\10\\Windows Performance Toolkit\\"
+        - "C:\\Users\\lucas\\AppData\\Local\\Programs\\Python\\Python312\\Scripts\\"
+        - "C:\\Users\\lucas\\AppData\\Local\\Programs\\Python\\Python312\\"
+        - "C:\\Users\\lucas\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\intelFPGA_lite\\18.1\\modelsim_ase\\win32aloem"
+        - "C:\\Users\\lucas\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\Users\\lucas\\AppData\\Roaming\\npm"
+        - "C:\\Users\\lucas\\AppData\\Local\\Python\\bin"
+        - "c:\\Users\\lucas\\.vscode\\extensions\\ms-python.debugpy-2025.16.0-win32-x64\\bundled\\scripts\\noConfigScripts"
+        - "c:\\Users\\lucas\\AppData\\Roaming\\Code\\User\\globalStorage\\github.copilot-chat\\debugCommand"
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/CMakeDetermineFortranCompiler.cmake:190 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:17 (project)"
+    message: |
+      Compiling the Fortran compiler identification source file "CMakeFortranCompilerId.F" failed.
+      Compiler:  
+      Build flags: 
+      Id flags:  
+      
+      The output was:
+      1
+      
+      Microsoft Visual Studio 2022 Vers\xc6o17.14.19.
+      Copyright (C) Microsoft Corp. Todos os direitos reservados.
+      
+      Configura\x87\xc6o de solu\x87\xc6o inv\xa0lida
+      
+      Use:
+      devenv  [solutionfile | projectfile | folder | anyfile.ext]  [switches]
+      
+      O primeiro argumento do devenv geralmente \x82 um arquivo de solu\x87\xc6o, um arquivo de projeto ou uma pasta.
+      Voc\x88 tamb\x82m pode usar qualquer outro arquivo como o primeiro argumento para que o arquivo
+      seja aberto automaticamente em um editor. Quando voc\x88 insere um arquivo de projeto, o IDE
+      procura um arquivo .sln com o mesmo nome base do arquivo de projeto no
+      diret\xa2rio pai desse arquivo. Se n\xc6o houver nenhum arquivo .sln, o
+      IDE procurar\xa0 um \xa3nico arquivo .sln que fa\x87a refer\x88ncia ao projeto. Se n\xc6o houver um arquivo 
+      .sln \xa3nico, o IDE criar\xa0 uma solu\x87\xc6o n\xc6o salva com um nome de arquivo .sln
+      padr\xc6o que tenha o mesmo nome base do arquivo de projeto.
+      
+      Compila\x87\xe4es da linha de comando:
+      devenv solutionfile.sln /build [ solutionconfig ] [ /project projectnameorfile [ /projectconfig name ] ]
+      Op\x87\xe4es de linha de comando dispon\xa1veis:
+      
+      /Build			Compila a solu\x87\xc6o ou o projeto com a configura\x87\xc6o de solu\x87\xc6o
+      		especificada. Por exemplo, "Debug". Se for poss\xa1vel usar v\xa0rias
+      		\\plataformas, o nome da configura\x87\xc6o precisar\xa0 estar entre aspas
+      		e conter o nome da plataforma. Por exemplo: "Debug|Win32".
+      /Clean		Exclui as sa\xa1das de build.
+      /Command		Inicia o IDE e executa o comando.
+      /Deploy		Compila e, em seguida, implanta a configura\x87\xc6o de build especificada.
+      /DoNotLoadProjects	Abre a solu\x87\xc6o especificada sem carregar nenhum projeto.
+      /Edit			Abre os arquivos especificados em uma inst\x83ncia em execu\x87\xc6o deste
+      			aplicativo. Se n\xc6o houver inst\x83ncias em execu\x87\xc6o, uma nova
+      		inst\x83ncia ser\xa0 iniciada com um layout de janela simplificado.
+      /LCID			Define o idioma padr\xc6o da interface do usu\xa0rio no IDE.
+      /Log			Registra a atividade do IDE no arquivo especificado para solu\x87\xc6o de problemas.
+      /NoVSIP			Desabilita a chave de licen\x87a do desenvolvedor do VSIP para testar o VSIP.
+      /Out			Anexa o log de build a um arquivo especificado.
+      /Project		Especifica o projeto a ser compilado, limpo ou implantado.
+      			Precisa ser usado com /Build, /Rebuild, /Clean ou /Deploy.
+      /ProjectConfig		Substitui a configura\x87\xc6o do projeto especificada na configura\x87\xc6o da
+      		solu\x87\xc6o. Por exemplo, "Debug". Se for poss\xa1vel usar v\xa0rias
+      		plataformas, o nome da configura\x87\xc6o precisar\xa0 ser colocado entre aspas
+      			e conter o nome da plataforma. Por exemplo: "Debug|Win32".
+      			Precisa ser usado com /Project.
+      /Rebuild		Limpa e, em seguida, compila a solu\x87\xc6o ou o projeto com a
+      			configura\x87\xc6o especificada.
+      /ResetSettings		Restaura as configura\x87\xe4es padr\xc6o do IDE e, opcionalmente, redefine para
+      			o arquivo VSSettings especificado.
+      /ResetSkipPkgs		Limpa todas as marcas SkipLoading adicionadas a VSPackages.
+      /Run			Compila e executa a solu\x87\xc6o especificada.
+      /RunExit		Compila e executa a solu\x87\xc6o especificada e, em seguida, fecha o IDE.
+      /SafeMode		Inicia o IDE no modo de seguran\x87a carregando o m\xa1nimo de janelas.
+      /Upgrade		Atualiza o projeto ou a solu\x87\xc6o e todos os projetos que ela cont\x82m.
+      			Um backup desses arquivos ser\xa0 criado, se necess\xa0rio. Confira a
+      			Ajuda sobre o 'Assistente de Convers\xc6o do Visual Studio' para obter mais
+      			informa\x87\xe4es sobre o processo de backup.
+      
+      Op\x87\xe4es espec\xa1ficas ao produto:
+      
+      /debugexe	Abra o execut\xa0vel especificado para ser depurado. O restante da linha de comando
+      		\x82 passado para esse execut\xa0vel como seus argumentos.
+      /diff		Compara dois arquivos.  Usa quatro par\x83metros:
+      		SourceFile, TargetFile, SourceDisplayName(optional),
+      		TargetDisplayName(optional)
+      /TfsLink	Abre o Team Explorer e inicia um visualizador para o
+      		artefato URI fornecido se um estiver registrado.
+      /useenv		Use as vari\xa0veis de ambiente PATH, INCLUDE, LIBPATH e LIB
+      		em vez de caminhos IDE para compila\x87\xe4es do VC++.
+      
+      Para anexar o depurador na linha de comandos, use:
+      	VsJITDebugger.exe -p <pid>
+      
+      
+  -
+    kind: "find-v1"
+    backtrace:
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/CMakeDetermineCompilerId.cmake:462 (find_file)"
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/CMakeDetermineCompilerId.cmake:500 (CMAKE_DETERMINE_COMPILER_ID_WRITE)"
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/CMakeDetermineCompilerId.cmake:8 (CMAKE_DETERMINE_COMPILER_ID_BUILD)"
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/CMakeDetermineFortranCompiler.cmake:190 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:17 (project)"
+    mode: "file"
+    variable: "src_in"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "CMakeFortranCompilerId.F.in"
+    candidate_directories:
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/"
+      - "C:/Users/lucas/OneDrive/Documentos/ENIB/digital_twin/src/back_end/fem/c++/build/_deps/eigen-src/cmake/"
+    found: "C:/Program Files/CMake/share/cmake-4.1/Modules/CMakeFortranCompilerId.F.in"
+    search_context:
+      ENV{PATH}:
+        - "C:\\Python313\\"
+        - "C:\\Python313\\Scripts\\"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\nodejs\\"
+        - "C:\\ProgramData\\chocolatey\\bin"
+        - "C:\\Program Files\\Docker\\Docker\\resources\\bin"
+        - "C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common"
+        - "C:\\msys64\\ucrt64\\bin"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\Program Files\\CMake\\bin"
+        - "C:\\Program Files (x86)\\Windows Kits\\10\\Windows Performance Toolkit\\"
+        - "C:\\Users\\lucas\\AppData\\Local\\Programs\\Python\\Python312\\Scripts\\"
+        - "C:\\Users\\lucas\\AppData\\Local\\Programs\\Python\\Python312\\"
+        - "C:\\Users\\lucas\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\intelFPGA_lite\\18.1\\modelsim_ase\\win32aloem"
+        - "C:\\Users\\lucas\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\Users\\lucas\\AppData\\Roaming\\npm"
+        - "C:\\Users\\lucas\\AppData\\Local\\Python\\bin"
+        - "c:\\Users\\lucas\\.vscode\\extensions\\ms-python.debugpy-2025.16.0-win32-x64\\bundled\\scripts\\noConfigScripts"
+        - "c:\\Users\\lucas\\AppData\\Roaming\\Code\\User\\globalStorage\\github.copilot-chat\\debugCommand"
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/CMakeDetermineFortranCompiler.cmake:190 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:17 (project)"
+    message: |
+      Compiling the Fortran compiler identification source file "CMakeFortranCompilerId.F" failed.
+      Compiler:  
+      Build flags: 
+      Id flags:  
+      
+      The output was:
+      1
+      
+      Microsoft Visual Studio 2022 Vers\xc6o17.14.19.
+      Copyright (C) Microsoft Corp. Todos os direitos reservados.
+      
+      Configura\x87\xc6o de solu\x87\xc6o inv\xa0lida
+      
+      Use:
+      devenv  [solutionfile | projectfile | folder | anyfile.ext]  [switches]
+      
+      O primeiro argumento do devenv geralmente \x82 um arquivo de solu\x87\xc6o, um arquivo de projeto ou uma pasta.
+      Voc\x88 tamb\x82m pode usar qualquer outro arquivo como o primeiro argumento para que o arquivo
+      seja aberto automaticamente em um editor. Quando voc\x88 insere um arquivo de projeto, o IDE
+      procura um arquivo .sln com o mesmo nome base do arquivo de projeto no
+      diret\xa2rio pai desse arquivo. Se n\xc6o houver nenhum arquivo .sln, o
+      IDE procurar\xa0 um \xa3nico arquivo .sln que fa\x87a refer\x88ncia ao projeto. Se n\xc6o houver um arquivo 
+      .sln \xa3nico, o IDE criar\xa0 uma solu\x87\xc6o n\xc6o salva com um nome de arquivo .sln
+      padr\xc6o que tenha o mesmo nome base do arquivo de projeto.
+      
+      Compila\x87\xe4es da linha de comando:
+      devenv solutionfile.sln /build [ solutionconfig ] [ /project projectnameorfile [ /projectconfig name ] ]
+      Op\x87\xe4es de linha de comando dispon\xa1veis:
+      
+      /Build			Compila a solu\x87\xc6o ou o projeto com a configura\x87\xc6o de solu\x87\xc6o
+      		especificada. Por exemplo, "Debug". Se for poss\xa1vel usar v\xa0rias
+      		\\plataformas, o nome da configura\x87\xc6o precisar\xa0 estar entre aspas
+      		e conter o nome da plataforma. Por exemplo: "Debug|Win32".
+      /Clean		Exclui as sa\xa1das de build.
+      /Command		Inicia o IDE e executa o comando.
+      /Deploy		Compila e, em seguida, implanta a configura\x87\xc6o de build especificada.
+      /DoNotLoadProjects	Abre a solu\x87\xc6o especificada sem carregar nenhum projeto.
+      /Edit			Abre os arquivos especificados em uma inst\x83ncia em execu\x87\xc6o deste
+      			aplicativo. Se n\xc6o houver inst\x83ncias em execu\x87\xc6o, uma nova
+      		inst\x83ncia ser\xa0 iniciada com um layout de janela simplificado.
+      /LCID			Define o idioma padr\xc6o da interface do usu\xa0rio no IDE.
+      /Log			Registra a atividade do IDE no arquivo especificado para solu\x87\xc6o de problemas.
+      /NoVSIP			Desabilita a chave de licen\x87a do desenvolvedor do VSIP para testar o VSIP.
+      /Out			Anexa o log de build a um arquivo especificado.
+      /Project		Especifica o projeto a ser compilado, limpo ou implantado.
+      			Precisa ser usado com /Build, /Rebuild, /Clean ou /Deploy.
+      /ProjectConfig		Substitui a configura\x87\xc6o do projeto especificada na configura\x87\xc6o da
+      		solu\x87\xc6o. Por exemplo, "Debug". Se for poss\xa1vel usar v\xa0rias
+      		plataformas, o nome da configura\x87\xc6o precisar\xa0 ser colocado entre aspas
+      			e conter o nome da plataforma. Por exemplo: "Debug|Win32".
+      			Precisa ser usado com /Project.
+      /Rebuild		Limpa e, em seguida, compila a solu\x87\xc6o ou o projeto com a
+      			configura\x87\xc6o especificada.
+      /ResetSettings		Restaura as configura\x87\xe4es padr\xc6o do IDE e, opcionalmente, redefine para
+      			o arquivo VSSettings especificado.
+      /ResetSkipPkgs		Limpa todas as marcas SkipLoading adicionadas a VSPackages.
+      /Run			Compila e executa a solu\x87\xc6o especificada.
+      /RunExit		Compila e executa a solu\x87\xc6o especificada e, em seguida, fecha o IDE.
+      /SafeMode		Inicia o IDE no modo de seguran\x87a carregando o m\xa1nimo de janelas.
+      /Upgrade		Atualiza o projeto ou a solu\x87\xc6o e todos os projetos que ela cont\x82m.
+      			Um backup desses arquivos ser\xa0 criado, se necess\xa0rio. Confira a
+      			Ajuda sobre o 'Assistente de Convers\xc6o do Visual Studio' para obter mais
+      			informa\x87\xe4es sobre o processo de backup.
+      
+      Op\x87\xe4es espec\xa1ficas ao produto:
+      
+      /debugexe	Abra o execut\xa0vel especificado para ser depurado. O restante da linha de comando
+      		\x82 passado para esse execut\xa0vel como seus argumentos.
+      /diff		Compara dois arquivos.  Usa quatro par\x83metros:
+      		SourceFile, TargetFile, SourceDisplayName(optional),
+      		TargetDisplayName(optional)
+      /TfsLink	Abre o Team Explorer e inicia um visualizador para o
+      		artefato URI fornecido se um estiver registrado.
+      /useenv		Use as vari\xa0veis de ambiente PATH, INCLUDE, LIBPATH e LIB
+      		em vez de caminhos IDE para compila\x87\xe4es do VC++.
+      
+      Para anexar o depurador na linha de comandos, use:
+      	VsJITDebugger.exe -p <pid>
+      
+      
+  -
+    kind: "find-v1"
+    backtrace:
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/CMakeFindBinUtils.cmake:37 (find_program)"
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/CMakeFindBinUtils.cmake:65 (__resolve_tool_path)"
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/CMakeFindBinUtils.cmake:103 (__resolve_linker_path)"
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/CMakeDetermineFortranCompiler.cmake:313 (include)"
+      - "CMakeLists.txt:17 (project)"
+    mode: "program"
+    variable: "_CMAKE_TOOL_WITH_PATH"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "link"
+    candidate_directories:
+      - "C:/Python313/"
+      - "C:/Python313/Scripts/"
+      - "C:/Windows/System32/"
+      - "C:/Windows/"
+      - "C:/Windows/System32/wbem/"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/"
+      - "C:/Windows/System32/OpenSSH/"
+      - "C:/Program Files/nodejs/"
+      - "C:/ProgramData/chocolatey/bin/"
+      - "C:/Program Files/Docker/Docker/resources/bin/"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/"
+      - "C:/msys64/ucrt64/bin/"
+      - "C:/Program Files/Git/cmd/"
+      - "C:/Program Files/CMake/bin/"
+      - "C:/Program Files (x86)/Windows Kits/10/Windows Performance Toolkit/"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python312/Scripts/"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python312/"
+      - "C:/Users/lucas/AppData/Local/Microsoft/WindowsApps/"
+      - "C:/intelFPGA_lite/18.1/modelsim_ase/win32aloem/"
+      - "C:/Users/lucas/AppData/Local/Programs/Microsoft VS Code/bin/"
+      - "C:/Users/lucas/AppData/Roaming/npm/"
+      - "C:/Users/lucas/AppData/Local/Python/bin/"
+      - "C:/Users/lucas/.vscode/extensions/ms-python.debugpy-2025.16.0-win32-x64/bundled/scripts/noConfigScripts/"
+      - "C:/Users/lucas/AppData/Roaming/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+    searched_directories:
+      - "C:/Python313/link.com"
+      - "C:/Python313/link.exe"
+      - "C:/Python313/link"
+      - "C:/Python313/Scripts/link.com"
+      - "C:/Python313/Scripts/link.exe"
+      - "C:/Python313/Scripts/link"
+      - "C:/Windows/System32/link.com"
+      - "C:/Windows/System32/link.exe"
+      - "C:/Windows/System32/link"
+      - "C:/Windows/link.com"
+      - "C:/Windows/link.exe"
+      - "C:/Windows/link"
+      - "C:/Windows/System32/wbem/link.com"
+      - "C:/Windows/System32/wbem/link.exe"
+      - "C:/Windows/System32/wbem/link"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/link.com"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/link.exe"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/link"
+      - "C:/Windows/System32/OpenSSH/link.com"
+      - "C:/Windows/System32/OpenSSH/link.exe"
+      - "C:/Windows/System32/OpenSSH/link"
+      - "C:/Program Files/nodejs/link.com"
+      - "C:/Program Files/nodejs/link.exe"
+      - "C:/Program Files/nodejs/link"
+      - "C:/ProgramData/chocolatey/bin/link.com"
+      - "C:/ProgramData/chocolatey/bin/link.exe"
+      - "C:/ProgramData/chocolatey/bin/link"
+      - "C:/Program Files/Docker/Docker/resources/bin/link.com"
+      - "C:/Program Files/Docker/Docker/resources/bin/link.exe"
+      - "C:/Program Files/Docker/Docker/resources/bin/link"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/link.com"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/link.exe"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/link"
+      - "C:/msys64/ucrt64/bin/link.com"
+      - "C:/msys64/ucrt64/bin/link.exe"
+      - "C:/msys64/ucrt64/bin/link"
+      - "C:/Program Files/Git/cmd/link.com"
+      - "C:/Program Files/Git/cmd/link.exe"
+      - "C:/Program Files/Git/cmd/link"
+      - "C:/Program Files/CMake/bin/link.com"
+      - "C:/Program Files/CMake/bin/link.exe"
+      - "C:/Program Files/CMake/bin/link"
+      - "C:/Program Files (x86)/Windows Kits/10/Windows Performance Toolkit/link.com"
+      - "C:/Program Files (x86)/Windows Kits/10/Windows Performance Toolkit/link.exe"
+      - "C:/Program Files (x86)/Windows Kits/10/Windows Performance Toolkit/link"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python312/Scripts/link.com"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python312/Scripts/link.exe"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python312/Scripts/link"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python312/link.com"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python312/link.exe"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python312/link"
+      - "C:/Users/lucas/AppData/Local/Microsoft/WindowsApps/link.com"
+      - "C:/Users/lucas/AppData/Local/Microsoft/WindowsApps/link.exe"
+      - "C:/Users/lucas/AppData/Local/Microsoft/WindowsApps/link"
+      - "C:/intelFPGA_lite/18.1/modelsim_ase/win32aloem/link.com"
+      - "C:/intelFPGA_lite/18.1/modelsim_ase/win32aloem/link.exe"
+      - "C:/intelFPGA_lite/18.1/modelsim_ase/win32aloem/link"
+      - "C:/Users/lucas/AppData/Local/Programs/Microsoft VS Code/bin/link.com"
+      - "C:/Users/lucas/AppData/Local/Programs/Microsoft VS Code/bin/link.exe"
+      - "C:/Users/lucas/AppData/Local/Programs/Microsoft VS Code/bin/link"
+      - "C:/Users/lucas/AppData/Roaming/npm/link.com"
+      - "C:/Users/lucas/AppData/Roaming/npm/link.exe"
+      - "C:/Users/lucas/AppData/Roaming/npm/link"
+      - "C:/Users/lucas/AppData/Local/Python/bin/link.com"
+      - "C:/Users/lucas/AppData/Local/Python/bin/link.exe"
+      - "C:/Users/lucas/AppData/Local/Python/bin/link"
+      - "C:/Users/lucas/.vscode/extensions/ms-python.debugpy-2025.16.0-win32-x64/bundled/scripts/noConfigScripts/link.com"
+      - "C:/Users/lucas/.vscode/extensions/ms-python.debugpy-2025.16.0-win32-x64/bundled/scripts/noConfigScripts/link.exe"
+      - "C:/Users/lucas/.vscode/extensions/ms-python.debugpy-2025.16.0-win32-x64/bundled/scripts/noConfigScripts/link"
+      - "C:/Users/lucas/AppData/Roaming/Code/User/globalStorage/github.copilot-chat/debugCommand/link.com"
+      - "C:/Users/lucas/AppData/Roaming/Code/User/globalStorage/github.copilot-chat/debugCommand/link.exe"
+      - "C:/Users/lucas/AppData/Roaming/Code/User/globalStorage/github.copilot-chat/debugCommand/link"
+    found: false
+    search_context:
+      ENV{PATH}:
+        - "C:\\Python313\\"
+        - "C:\\Python313\\Scripts\\"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\nodejs\\"
+        - "C:\\ProgramData\\chocolatey\\bin"
+        - "C:\\Program Files\\Docker\\Docker\\resources\\bin"
+        - "C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common"
+        - "C:\\msys64\\ucrt64\\bin"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\Program Files\\CMake\\bin"
+        - "C:\\Program Files (x86)\\Windows Kits\\10\\Windows Performance Toolkit\\"
+        - "C:\\Users\\lucas\\AppData\\Local\\Programs\\Python\\Python312\\Scripts\\"
+        - "C:\\Users\\lucas\\AppData\\Local\\Programs\\Python\\Python312\\"
+        - "C:\\Users\\lucas\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\intelFPGA_lite\\18.1\\modelsim_ase\\win32aloem"
+        - "C:\\Users\\lucas\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\Users\\lucas\\AppData\\Roaming\\npm"
+        - "C:\\Users\\lucas\\AppData\\Local\\Python\\bin"
+        - "c:\\Users\\lucas\\.vscode\\extensions\\ms-python.debugpy-2025.16.0-win32-x64\\bundled\\scripts\\noConfigScripts"
+        - "c:\\Users\\lucas\\AppData\\Roaming\\Code\\User\\globalStorage\\github.copilot-chat\\debugCommand"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/CMakeFindBinUtils.cmake:37 (find_program)"
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/CMakeFindBinUtils.cmake:65 (__resolve_tool_path)"
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/CMakeFindBinUtils.cmake:104 (__resolve_linker_path)"
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/CMakeDetermineFortranCompiler.cmake:313 (include)"
+      - "CMakeLists.txt:17 (project)"
+    mode: "program"
+    variable: "_CMAKE_TOOL_WITH_PATH"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "lld-link"
+    candidate_directories:
+      - "C:/Python313/"
+      - "C:/Python313/Scripts/"
+      - "C:/Windows/System32/"
+      - "C:/Windows/"
+      - "C:/Windows/System32/wbem/"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/"
+      - "C:/Windows/System32/OpenSSH/"
+      - "C:/Program Files/nodejs/"
+      - "C:/ProgramData/chocolatey/bin/"
+      - "C:/Program Files/Docker/Docker/resources/bin/"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/"
+      - "C:/msys64/ucrt64/bin/"
+      - "C:/Program Files/Git/cmd/"
+      - "C:/Program Files/CMake/bin/"
+      - "C:/Program Files (x86)/Windows Kits/10/Windows Performance Toolkit/"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python312/Scripts/"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python312/"
+      - "C:/Users/lucas/AppData/Local/Microsoft/WindowsApps/"
+      - "C:/intelFPGA_lite/18.1/modelsim_ase/win32aloem/"
+      - "C:/Users/lucas/AppData/Local/Programs/Microsoft VS Code/bin/"
+      - "C:/Users/lucas/AppData/Roaming/npm/"
+      - "C:/Users/lucas/AppData/Local/Python/bin/"
+      - "C:/Users/lucas/.vscode/extensions/ms-python.debugpy-2025.16.0-win32-x64/bundled/scripts/noConfigScripts/"
+      - "C:/Users/lucas/AppData/Roaming/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+    searched_directories:
+      - "C:/Python313/lld-link.com"
+      - "C:/Python313/lld-link.exe"
+      - "C:/Python313/lld-link"
+      - "C:/Python313/Scripts/lld-link.com"
+      - "C:/Python313/Scripts/lld-link.exe"
+      - "C:/Python313/Scripts/lld-link"
+      - "C:/Windows/System32/lld-link.com"
+      - "C:/Windows/System32/lld-link.exe"
+      - "C:/Windows/System32/lld-link"
+      - "C:/Windows/lld-link.com"
+      - "C:/Windows/lld-link.exe"
+      - "C:/Windows/lld-link"
+      - "C:/Windows/System32/wbem/lld-link.com"
+      - "C:/Windows/System32/wbem/lld-link.exe"
+      - "C:/Windows/System32/wbem/lld-link"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/lld-link.com"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/lld-link.exe"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/lld-link"
+      - "C:/Windows/System32/OpenSSH/lld-link.com"
+      - "C:/Windows/System32/OpenSSH/lld-link.exe"
+      - "C:/Windows/System32/OpenSSH/lld-link"
+      - "C:/Program Files/nodejs/lld-link.com"
+      - "C:/Program Files/nodejs/lld-link.exe"
+      - "C:/Program Files/nodejs/lld-link"
+      - "C:/ProgramData/chocolatey/bin/lld-link.com"
+      - "C:/ProgramData/chocolatey/bin/lld-link.exe"
+      - "C:/ProgramData/chocolatey/bin/lld-link"
+      - "C:/Program Files/Docker/Docker/resources/bin/lld-link.com"
+      - "C:/Program Files/Docker/Docker/resources/bin/lld-link.exe"
+      - "C:/Program Files/Docker/Docker/resources/bin/lld-link"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/lld-link.com"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/lld-link.exe"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/lld-link"
+      - "C:/msys64/ucrt64/bin/lld-link.com"
+      - "C:/msys64/ucrt64/bin/lld-link.exe"
+      - "C:/msys64/ucrt64/bin/lld-link"
+      - "C:/Program Files/Git/cmd/lld-link.com"
+      - "C:/Program Files/Git/cmd/lld-link.exe"
+      - "C:/Program Files/Git/cmd/lld-link"
+      - "C:/Program Files/CMake/bin/lld-link.com"
+      - "C:/Program Files/CMake/bin/lld-link.exe"
+      - "C:/Program Files/CMake/bin/lld-link"
+      - "C:/Program Files (x86)/Windows Kits/10/Windows Performance Toolkit/lld-link.com"
+      - "C:/Program Files (x86)/Windows Kits/10/Windows Performance Toolkit/lld-link.exe"
+      - "C:/Program Files (x86)/Windows Kits/10/Windows Performance Toolkit/lld-link"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python312/Scripts/lld-link.com"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python312/Scripts/lld-link.exe"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python312/Scripts/lld-link"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python312/lld-link.com"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python312/lld-link.exe"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python312/lld-link"
+      - "C:/Users/lucas/AppData/Local/Microsoft/WindowsApps/lld-link.com"
+      - "C:/Users/lucas/AppData/Local/Microsoft/WindowsApps/lld-link.exe"
+      - "C:/Users/lucas/AppData/Local/Microsoft/WindowsApps/lld-link"
+      - "C:/intelFPGA_lite/18.1/modelsim_ase/win32aloem/lld-link.com"
+      - "C:/intelFPGA_lite/18.1/modelsim_ase/win32aloem/lld-link.exe"
+      - "C:/intelFPGA_lite/18.1/modelsim_ase/win32aloem/lld-link"
+      - "C:/Users/lucas/AppData/Local/Programs/Microsoft VS Code/bin/lld-link.com"
+      - "C:/Users/lucas/AppData/Local/Programs/Microsoft VS Code/bin/lld-link.exe"
+      - "C:/Users/lucas/AppData/Local/Programs/Microsoft VS Code/bin/lld-link"
+      - "C:/Users/lucas/AppData/Roaming/npm/lld-link.com"
+      - "C:/Users/lucas/AppData/Roaming/npm/lld-link.exe"
+      - "C:/Users/lucas/AppData/Roaming/npm/lld-link"
+      - "C:/Users/lucas/AppData/Local/Python/bin/lld-link.com"
+      - "C:/Users/lucas/AppData/Local/Python/bin/lld-link.exe"
+      - "C:/Users/lucas/AppData/Local/Python/bin/lld-link"
+      - "C:/Users/lucas/.vscode/extensions/ms-python.debugpy-2025.16.0-win32-x64/bundled/scripts/noConfigScripts/lld-link.com"
+      - "C:/Users/lucas/.vscode/extensions/ms-python.debugpy-2025.16.0-win32-x64/bundled/scripts/noConfigScripts/lld-link.exe"
+      - "C:/Users/lucas/.vscode/extensions/ms-python.debugpy-2025.16.0-win32-x64/bundled/scripts/noConfigScripts/lld-link"
+      - "C:/Users/lucas/AppData/Roaming/Code/User/globalStorage/github.copilot-chat/debugCommand/lld-link.com"
+      - "C:/Users/lucas/AppData/Roaming/Code/User/globalStorage/github.copilot-chat/debugCommand/lld-link.exe"
+      - "C:/Users/lucas/AppData/Roaming/Code/User/globalStorage/github.copilot-chat/debugCommand/lld-link"
+    found: false
+    search_context:
+      ENV{PATH}:
+        - "C:\\Python313\\"
+        - "C:\\Python313\\Scripts\\"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\nodejs\\"
+        - "C:\\ProgramData\\chocolatey\\bin"
+        - "C:\\Program Files\\Docker\\Docker\\resources\\bin"
+        - "C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common"
+        - "C:\\msys64\\ucrt64\\bin"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\Program Files\\CMake\\bin"
+        - "C:\\Program Files (x86)\\Windows Kits\\10\\Windows Performance Toolkit\\"
+        - "C:\\Users\\lucas\\AppData\\Local\\Programs\\Python\\Python312\\Scripts\\"
+        - "C:\\Users\\lucas\\AppData\\Local\\Programs\\Python\\Python312\\"
+        - "C:\\Users\\lucas\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\intelFPGA_lite\\18.1\\modelsim_ase\\win32aloem"
+        - "C:\\Users\\lucas\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\Users\\lucas\\AppData\\Roaming\\npm"
+        - "C:\\Users\\lucas\\AppData\\Local\\Python\\bin"
+        - "c:\\Users\\lucas\\.vscode\\extensions\\ms-python.debugpy-2025.16.0-win32-x64\\bundled\\scripts\\noConfigScripts"
+        - "c:\\Users\\lucas\\AppData\\Roaming\\Code\\User\\globalStorage\\github.copilot-chat\\debugCommand"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/CMakeFindBinUtils.cmake:238 (find_program)"
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/CMakeDetermineFortranCompiler.cmake:313 (include)"
+      - "CMakeLists.txt:17 (project)"
+    mode: "program"
+    variable: "CMAKE_LINKER"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "link"
+    candidate_directories:
+      - "C:/Python313/"
+      - "C:/Python313/Scripts/"
+      - "C:/Windows/System32/"
+      - "C:/Windows/"
+      - "C:/Windows/System32/wbem/"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/"
+      - "C:/Windows/System32/OpenSSH/"
+      - "C:/Program Files/nodejs/"
+      - "C:/ProgramData/chocolatey/bin/"
+      - "C:/Program Files/Docker/Docker/resources/bin/"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/"
+      - "C:/msys64/ucrt64/bin/"
+      - "C:/Program Files/Git/cmd/"
+      - "C:/Program Files/CMake/bin/"
+      - "C:/Program Files (x86)/Windows Kits/10/Windows Performance Toolkit/"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python312/Scripts/"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python312/"
+      - "C:/Users/lucas/AppData/Local/Microsoft/WindowsApps/"
+      - "C:/intelFPGA_lite/18.1/modelsim_ase/win32aloem/"
+      - "C:/Users/lucas/AppData/Local/Programs/Microsoft VS Code/bin/"
+      - "C:/Users/lucas/AppData/Roaming/npm/"
+      - "C:/Users/lucas/AppData/Local/Python/bin/"
+      - "C:/Users/lucas/.vscode/extensions/ms-python.debugpy-2025.16.0-win32-x64/bundled/scripts/noConfigScripts/"
+      - "C:/Users/lucas/AppData/Roaming/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+    searched_directories:
+      - "C:/Python313/link.com"
+      - "C:/Python313/link.exe"
+      - "C:/Python313/link"
+      - "C:/Python313/Scripts/link.com"
+      - "C:/Python313/Scripts/link.exe"
+      - "C:/Python313/Scripts/link"
+      - "C:/Windows/System32/link.com"
+      - "C:/Windows/System32/link.exe"
+      - "C:/Windows/System32/link"
+      - "C:/Windows/link.com"
+      - "C:/Windows/link.exe"
+      - "C:/Windows/link"
+      - "C:/Windows/System32/wbem/link.com"
+      - "C:/Windows/System32/wbem/link.exe"
+      - "C:/Windows/System32/wbem/link"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/link.com"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/link.exe"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/link"
+      - "C:/Windows/System32/OpenSSH/link.com"
+      - "C:/Windows/System32/OpenSSH/link.exe"
+      - "C:/Windows/System32/OpenSSH/link"
+      - "C:/Program Files/nodejs/link.com"
+      - "C:/Program Files/nodejs/link.exe"
+      - "C:/Program Files/nodejs/link"
+      - "C:/ProgramData/chocolatey/bin/link.com"
+      - "C:/ProgramData/chocolatey/bin/link.exe"
+      - "C:/ProgramData/chocolatey/bin/link"
+      - "C:/Program Files/Docker/Docker/resources/bin/link.com"
+      - "C:/Program Files/Docker/Docker/resources/bin/link.exe"
+      - "C:/Program Files/Docker/Docker/resources/bin/link"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/link.com"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/link.exe"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/link"
+      - "C:/msys64/ucrt64/bin/link.com"
+      - "C:/msys64/ucrt64/bin/link.exe"
+      - "C:/msys64/ucrt64/bin/link"
+      - "C:/Program Files/Git/cmd/link.com"
+      - "C:/Program Files/Git/cmd/link.exe"
+      - "C:/Program Files/Git/cmd/link"
+      - "C:/Program Files/CMake/bin/link.com"
+      - "C:/Program Files/CMake/bin/link.exe"
+      - "C:/Program Files/CMake/bin/link"
+      - "C:/Program Files (x86)/Windows Kits/10/Windows Performance Toolkit/link.com"
+      - "C:/Program Files (x86)/Windows Kits/10/Windows Performance Toolkit/link.exe"
+      - "C:/Program Files (x86)/Windows Kits/10/Windows Performance Toolkit/link"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python312/Scripts/link.com"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python312/Scripts/link.exe"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python312/Scripts/link"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python312/link.com"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python312/link.exe"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python312/link"
+      - "C:/Users/lucas/AppData/Local/Microsoft/WindowsApps/link.com"
+      - "C:/Users/lucas/AppData/Local/Microsoft/WindowsApps/link.exe"
+      - "C:/Users/lucas/AppData/Local/Microsoft/WindowsApps/link"
+      - "C:/intelFPGA_lite/18.1/modelsim_ase/win32aloem/link.com"
+      - "C:/intelFPGA_lite/18.1/modelsim_ase/win32aloem/link.exe"
+      - "C:/intelFPGA_lite/18.1/modelsim_ase/win32aloem/link"
+      - "C:/Users/lucas/AppData/Local/Programs/Microsoft VS Code/bin/link.com"
+      - "C:/Users/lucas/AppData/Local/Programs/Microsoft VS Code/bin/link.exe"
+      - "C:/Users/lucas/AppData/Local/Programs/Microsoft VS Code/bin/link"
+      - "C:/Users/lucas/AppData/Roaming/npm/link.com"
+      - "C:/Users/lucas/AppData/Roaming/npm/link.exe"
+      - "C:/Users/lucas/AppData/Roaming/npm/link"
+      - "C:/Users/lucas/AppData/Local/Python/bin/link.com"
+      - "C:/Users/lucas/AppData/Local/Python/bin/link.exe"
+      - "C:/Users/lucas/AppData/Local/Python/bin/link"
+      - "C:/Users/lucas/.vscode/extensions/ms-python.debugpy-2025.16.0-win32-x64/bundled/scripts/noConfigScripts/link.com"
+      - "C:/Users/lucas/.vscode/extensions/ms-python.debugpy-2025.16.0-win32-x64/bundled/scripts/noConfigScripts/link.exe"
+      - "C:/Users/lucas/.vscode/extensions/ms-python.debugpy-2025.16.0-win32-x64/bundled/scripts/noConfigScripts/link"
+      - "C:/Users/lucas/AppData/Roaming/Code/User/globalStorage/github.copilot-chat/debugCommand/link.com"
+      - "C:/Users/lucas/AppData/Roaming/Code/User/globalStorage/github.copilot-chat/debugCommand/link.exe"
+      - "C:/Users/lucas/AppData/Roaming/Code/User/globalStorage/github.copilot-chat/debugCommand/link"
+    found: false
+    search_context:
+      ENV{PATH}:
+        - "C:\\Python313\\"
+        - "C:\\Python313\\Scripts\\"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\nodejs\\"
+        - "C:\\ProgramData\\chocolatey\\bin"
+        - "C:\\Program Files\\Docker\\Docker\\resources\\bin"
+        - "C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common"
+        - "C:\\msys64\\ucrt64\\bin"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\Program Files\\CMake\\bin"
+        - "C:\\Program Files (x86)\\Windows Kits\\10\\Windows Performance Toolkit\\"
+        - "C:\\Users\\lucas\\AppData\\Local\\Programs\\Python\\Python312\\Scripts\\"
+        - "C:\\Users\\lucas\\AppData\\Local\\Programs\\Python\\Python312\\"
+        - "C:\\Users\\lucas\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\intelFPGA_lite\\18.1\\modelsim_ase\\win32aloem"
+        - "C:\\Users\\lucas\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\Users\\lucas\\AppData\\Roaming\\npm"
+        - "C:\\Users\\lucas\\AppData\\Local\\Python\\bin"
+        - "c:\\Users\\lucas\\.vscode\\extensions\\ms-python.debugpy-2025.16.0-win32-x64\\bundled\\scripts\\noConfigScripts"
+        - "c:\\Users\\lucas\\AppData\\Roaming\\Code\\User\\globalStorage\\github.copilot-chat\\debugCommand"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/CMakeFindBinUtils.cmake:238 (find_program)"
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/CMakeDetermineFortranCompiler.cmake:313 (include)"
+      - "CMakeLists.txt:17 (project)"
+    mode: "program"
+    variable: "CMAKE_MT"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "mt"
+    candidate_directories:
+      - "C:/Python313/"
+      - "C:/Python313/Scripts/"
+      - "C:/Windows/System32/"
+      - "C:/Windows/"
+      - "C:/Windows/System32/wbem/"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/"
+      - "C:/Windows/System32/OpenSSH/"
+      - "C:/Program Files/nodejs/"
+      - "C:/ProgramData/chocolatey/bin/"
+      - "C:/Program Files/Docker/Docker/resources/bin/"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/"
+      - "C:/msys64/ucrt64/bin/"
+      - "C:/Program Files/Git/cmd/"
+      - "C:/Program Files/CMake/bin/"
+      - "C:/Program Files (x86)/Windows Kits/10/Windows Performance Toolkit/"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python312/Scripts/"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python312/"
+      - "C:/Users/lucas/AppData/Local/Microsoft/WindowsApps/"
+      - "C:/intelFPGA_lite/18.1/modelsim_ase/win32aloem/"
+      - "C:/Users/lucas/AppData/Local/Programs/Microsoft VS Code/bin/"
+      - "C:/Users/lucas/AppData/Roaming/npm/"
+      - "C:/Users/lucas/AppData/Local/Python/bin/"
+      - "C:/Users/lucas/.vscode/extensions/ms-python.debugpy-2025.16.0-win32-x64/bundled/scripts/noConfigScripts/"
+      - "C:/Users/lucas/AppData/Roaming/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+    searched_directories:
+      - "C:/Python313/mt.com"
+      - "C:/Python313/mt.exe"
+      - "C:/Python313/mt"
+      - "C:/Python313/Scripts/mt.com"
+      - "C:/Python313/Scripts/mt.exe"
+      - "C:/Python313/Scripts/mt"
+      - "C:/Windows/System32/mt.com"
+      - "C:/Windows/System32/mt.exe"
+      - "C:/Windows/System32/mt"
+      - "C:/Windows/mt.com"
+      - "C:/Windows/mt.exe"
+      - "C:/Windows/mt"
+      - "C:/Windows/System32/wbem/mt.com"
+      - "C:/Windows/System32/wbem/mt.exe"
+      - "C:/Windows/System32/wbem/mt"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/mt.com"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/mt.exe"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/mt"
+      - "C:/Windows/System32/OpenSSH/mt.com"
+      - "C:/Windows/System32/OpenSSH/mt.exe"
+      - "C:/Windows/System32/OpenSSH/mt"
+      - "C:/Program Files/nodejs/mt.com"
+      - "C:/Program Files/nodejs/mt.exe"
+      - "C:/Program Files/nodejs/mt"
+      - "C:/ProgramData/chocolatey/bin/mt.com"
+      - "C:/ProgramData/chocolatey/bin/mt.exe"
+      - "C:/ProgramData/chocolatey/bin/mt"
+      - "C:/Program Files/Docker/Docker/resources/bin/mt.com"
+      - "C:/Program Files/Docker/Docker/resources/bin/mt.exe"
+      - "C:/Program Files/Docker/Docker/resources/bin/mt"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/mt.com"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/mt.exe"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/mt"
+      - "C:/msys64/ucrt64/bin/mt.com"
+      - "C:/msys64/ucrt64/bin/mt.exe"
+      - "C:/msys64/ucrt64/bin/mt"
+      - "C:/Program Files/Git/cmd/mt.com"
+      - "C:/Program Files/Git/cmd/mt.exe"
+      - "C:/Program Files/Git/cmd/mt"
+      - "C:/Program Files/CMake/bin/mt.com"
+      - "C:/Program Files/CMake/bin/mt.exe"
+      - "C:/Program Files/CMake/bin/mt"
+      - "C:/Program Files (x86)/Windows Kits/10/Windows Performance Toolkit/mt.com"
+      - "C:/Program Files (x86)/Windows Kits/10/Windows Performance Toolkit/mt.exe"
+      - "C:/Program Files (x86)/Windows Kits/10/Windows Performance Toolkit/mt"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python312/Scripts/mt.com"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python312/Scripts/mt.exe"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python312/Scripts/mt"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python312/mt.com"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python312/mt.exe"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python312/mt"
+      - "C:/Users/lucas/AppData/Local/Microsoft/WindowsApps/mt.com"
+      - "C:/Users/lucas/AppData/Local/Microsoft/WindowsApps/mt.exe"
+      - "C:/Users/lucas/AppData/Local/Microsoft/WindowsApps/mt"
+      - "C:/intelFPGA_lite/18.1/modelsim_ase/win32aloem/mt.com"
+      - "C:/intelFPGA_lite/18.1/modelsim_ase/win32aloem/mt.exe"
+      - "C:/intelFPGA_lite/18.1/modelsim_ase/win32aloem/mt"
+      - "C:/Users/lucas/AppData/Local/Programs/Microsoft VS Code/bin/mt.com"
+      - "C:/Users/lucas/AppData/Local/Programs/Microsoft VS Code/bin/mt.exe"
+      - "C:/Users/lucas/AppData/Local/Programs/Microsoft VS Code/bin/mt"
+      - "C:/Users/lucas/AppData/Roaming/npm/mt.com"
+      - "C:/Users/lucas/AppData/Roaming/npm/mt.exe"
+      - "C:/Users/lucas/AppData/Roaming/npm/mt"
+      - "C:/Users/lucas/AppData/Local/Python/bin/mt.com"
+      - "C:/Users/lucas/AppData/Local/Python/bin/mt.exe"
+      - "C:/Users/lucas/AppData/Local/Python/bin/mt"
+      - "C:/Users/lucas/.vscode/extensions/ms-python.debugpy-2025.16.0-win32-x64/bundled/scripts/noConfigScripts/mt.com"
+      - "C:/Users/lucas/.vscode/extensions/ms-python.debugpy-2025.16.0-win32-x64/bundled/scripts/noConfigScripts/mt.exe"
+      - "C:/Users/lucas/.vscode/extensions/ms-python.debugpy-2025.16.0-win32-x64/bundled/scripts/noConfigScripts/mt"
+      - "C:/Users/lucas/AppData/Roaming/Code/User/globalStorage/github.copilot-chat/debugCommand/mt.com"
+      - "C:/Users/lucas/AppData/Roaming/Code/User/globalStorage/github.copilot-chat/debugCommand/mt.exe"
+      - "C:/Users/lucas/AppData/Roaming/Code/User/globalStorage/github.copilot-chat/debugCommand/mt"
+    found: false
+    search_context:
+      ENV{PATH}:
+        - "C:\\Python313\\"
+        - "C:\\Python313\\Scripts\\"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\nodejs\\"
+        - "C:\\ProgramData\\chocolatey\\bin"
+        - "C:\\Program Files\\Docker\\Docker\\resources\\bin"
+        - "C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common"
+        - "C:\\msys64\\ucrt64\\bin"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\Program Files\\CMake\\bin"
+        - "C:\\Program Files (x86)\\Windows Kits\\10\\Windows Performance Toolkit\\"
+        - "C:\\Users\\lucas\\AppData\\Local\\Programs\\Python\\Python312\\Scripts\\"
+        - "C:\\Users\\lucas\\AppData\\Local\\Programs\\Python\\Python312\\"
+        - "C:\\Users\\lucas\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\intelFPGA_lite\\18.1\\modelsim_ase\\win32aloem"
+        - "C:\\Users\\lucas\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\Users\\lucas\\AppData\\Roaming\\npm"
+        - "C:\\Users\\lucas\\AppData\\Local\\Python\\bin"
+        - "c:\\Users\\lucas\\.vscode\\extensions\\ms-python.debugpy-2025.16.0-win32-x64\\bundled\\scripts\\noConfigScripts"
+        - "c:\\Users\\lucas\\AppData\\Roaming\\Code\\User\\globalStorage\\github.copilot-chat\\debugCommand"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/CMakeFindBinUtils.cmake:238 (find_program)"
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/CMakeDetermineFortranCompiler.cmake:313 (include)"
+      - "CMakeLists.txt:17 (project)"
+    mode: "program"
+    variable: "CMAKE_AR"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "lib"
+    candidate_directories:
+      - "C:/Python313/"
+      - "C:/Python313/Scripts/"
+      - "C:/Windows/System32/"
+      - "C:/Windows/"
+      - "C:/Windows/System32/wbem/"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/"
+      - "C:/Windows/System32/OpenSSH/"
+      - "C:/Program Files/nodejs/"
+      - "C:/ProgramData/chocolatey/bin/"
+      - "C:/Program Files/Docker/Docker/resources/bin/"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/"
+      - "C:/msys64/ucrt64/bin/"
+      - "C:/Program Files/Git/cmd/"
+      - "C:/Program Files/CMake/bin/"
+      - "C:/Program Files (x86)/Windows Kits/10/Windows Performance Toolkit/"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python312/Scripts/"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python312/"
+      - "C:/Users/lucas/AppData/Local/Microsoft/WindowsApps/"
+      - "C:/intelFPGA_lite/18.1/modelsim_ase/win32aloem/"
+      - "C:/Users/lucas/AppData/Local/Programs/Microsoft VS Code/bin/"
+      - "C:/Users/lucas/AppData/Roaming/npm/"
+      - "C:/Users/lucas/AppData/Local/Python/bin/"
+      - "C:/Users/lucas/.vscode/extensions/ms-python.debugpy-2025.16.0-win32-x64/bundled/scripts/noConfigScripts/"
+      - "C:/Users/lucas/AppData/Roaming/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+    searched_directories:
+      - "C:/Python313/lib.com"
+      - "C:/Python313/lib.exe"
+      - "C:/Python313/lib"
+      - "C:/Python313/Scripts/lib.com"
+      - "C:/Python313/Scripts/lib.exe"
+      - "C:/Python313/Scripts/lib"
+      - "C:/Windows/System32/lib.com"
+      - "C:/Windows/System32/lib.exe"
+      - "C:/Windows/System32/lib"
+      - "C:/Windows/lib.com"
+      - "C:/Windows/lib.exe"
+      - "C:/Windows/lib"
+      - "C:/Windows/System32/wbem/lib.com"
+      - "C:/Windows/System32/wbem/lib.exe"
+      - "C:/Windows/System32/wbem/lib"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/lib.com"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/lib.exe"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/lib"
+      - "C:/Windows/System32/OpenSSH/lib.com"
+      - "C:/Windows/System32/OpenSSH/lib.exe"
+      - "C:/Windows/System32/OpenSSH/lib"
+      - "C:/Program Files/nodejs/lib.com"
+      - "C:/Program Files/nodejs/lib.exe"
+      - "C:/Program Files/nodejs/lib"
+      - "C:/ProgramData/chocolatey/bin/lib.com"
+      - "C:/ProgramData/chocolatey/bin/lib.exe"
+      - "C:/ProgramData/chocolatey/bin/lib"
+      - "C:/Program Files/Docker/Docker/resources/bin/lib.com"
+      - "C:/Program Files/Docker/Docker/resources/bin/lib.exe"
+      - "C:/Program Files/Docker/Docker/resources/bin/lib"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/lib.com"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/lib.exe"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/lib"
+      - "C:/msys64/ucrt64/bin/lib.com"
+      - "C:/msys64/ucrt64/bin/lib.exe"
+      - "C:/msys64/ucrt64/bin/lib"
+      - "C:/Program Files/Git/cmd/lib.com"
+      - "C:/Program Files/Git/cmd/lib.exe"
+      - "C:/Program Files/Git/cmd/lib"
+      - "C:/Program Files/CMake/bin/lib.com"
+      - "C:/Program Files/CMake/bin/lib.exe"
+      - "C:/Program Files/CMake/bin/lib"
+      - "C:/Program Files (x86)/Windows Kits/10/Windows Performance Toolkit/lib.com"
+      - "C:/Program Files (x86)/Windows Kits/10/Windows Performance Toolkit/lib.exe"
+      - "C:/Program Files (x86)/Windows Kits/10/Windows Performance Toolkit/lib"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python312/Scripts/lib.com"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python312/Scripts/lib.exe"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python312/Scripts/lib"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python312/lib.com"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python312/lib.exe"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python312/lib"
+      - "C:/Users/lucas/AppData/Local/Microsoft/WindowsApps/lib.com"
+      - "C:/Users/lucas/AppData/Local/Microsoft/WindowsApps/lib.exe"
+      - "C:/Users/lucas/AppData/Local/Microsoft/WindowsApps/lib"
+      - "C:/intelFPGA_lite/18.1/modelsim_ase/win32aloem/lib.com"
+      - "C:/intelFPGA_lite/18.1/modelsim_ase/win32aloem/lib.exe"
+      - "C:/intelFPGA_lite/18.1/modelsim_ase/win32aloem/lib"
+      - "C:/Users/lucas/AppData/Local/Programs/Microsoft VS Code/bin/lib.com"
+      - "C:/Users/lucas/AppData/Local/Programs/Microsoft VS Code/bin/lib.exe"
+      - "C:/Users/lucas/AppData/Local/Programs/Microsoft VS Code/bin/lib"
+      - "C:/Users/lucas/AppData/Roaming/npm/lib.com"
+      - "C:/Users/lucas/AppData/Roaming/npm/lib.exe"
+      - "C:/Users/lucas/AppData/Roaming/npm/lib"
+      - "C:/Users/lucas/AppData/Local/Python/bin/lib.com"
+      - "C:/Users/lucas/AppData/Local/Python/bin/lib.exe"
+      - "C:/Users/lucas/AppData/Local/Python/bin/lib"
+      - "C:/Users/lucas/.vscode/extensions/ms-python.debugpy-2025.16.0-win32-x64/bundled/scripts/noConfigScripts/lib.com"
+      - "C:/Users/lucas/.vscode/extensions/ms-python.debugpy-2025.16.0-win32-x64/bundled/scripts/noConfigScripts/lib.exe"
+      - "C:/Users/lucas/.vscode/extensions/ms-python.debugpy-2025.16.0-win32-x64/bundled/scripts/noConfigScripts/lib"
+      - "C:/Users/lucas/AppData/Roaming/Code/User/globalStorage/github.copilot-chat/debugCommand/lib.com"
+      - "C:/Users/lucas/AppData/Roaming/Code/User/globalStorage/github.copilot-chat/debugCommand/lib.exe"
+      - "C:/Users/lucas/AppData/Roaming/Code/User/globalStorage/github.copilot-chat/debugCommand/lib"
+    found: false
+    search_context:
+      ENV{PATH}:
+        - "C:\\Python313\\"
+        - "C:\\Python313\\Scripts\\"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\nodejs\\"
+        - "C:\\ProgramData\\chocolatey\\bin"
+        - "C:\\Program Files\\Docker\\Docker\\resources\\bin"
+        - "C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common"
+        - "C:\\msys64\\ucrt64\\bin"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\Program Files\\CMake\\bin"
+        - "C:\\Program Files (x86)\\Windows Kits\\10\\Windows Performance Toolkit\\"
+        - "C:\\Users\\lucas\\AppData\\Local\\Programs\\Python\\Python312\\Scripts\\"
+        - "C:\\Users\\lucas\\AppData\\Local\\Programs\\Python\\Python312\\"
+        - "C:\\Users\\lucas\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\intelFPGA_lite\\18.1\\modelsim_ase\\win32aloem"
+        - "C:\\Users\\lucas\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\Users\\lucas\\AppData\\Roaming\\npm"
+        - "C:\\Users\\lucas\\AppData\\Local\\Python\\bin"
+        - "c:\\Users\\lucas\\.vscode\\extensions\\ms-python.debugpy-2025.16.0-win32-x64\\bundled\\scripts\\noConfigScripts"
+        - "c:\\Users\\lucas\\AppData\\Roaming\\Code\\User\\globalStorage\\github.copilot-chat\\debugCommand"
+...

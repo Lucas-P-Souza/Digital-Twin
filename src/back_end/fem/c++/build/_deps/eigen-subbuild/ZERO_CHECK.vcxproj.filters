@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="C:\Users\lucas\OneDrive\Documentos\ENIB\digital_twin\src\back_end\fem\c++\build\_deps\eigen-subbuild\CMakeFiles\19ffebf45f1bb104fe12aac74ae9a06b\generate.stamp.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{90C95A4B-D487-331D-9023-7108D772AD1D}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

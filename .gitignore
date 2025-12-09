@@ -1,5 +1,6 @@
-# Ignore built binary extension for dt_timeint (local copy)
-#dt_timeint/dt_timeint.pyd
+# Built binary extensions (COMMIT these for easy use - platform specific)
+# dt_timeint/dt_timeint.pyd  # Windows - COMMITTED for convenience
+# dt_timeint/dt_timeint.so   # Linux/macOS - COMMITTED if built
 
 # Bytecode
 __pycache__/
@@ -7,6 +8,49 @@ __pycache__/
 
 # Virtual environment
 .venv/
+venv/
+env/
 
-# CMake/build artifacts
-src/back_end/fem/c++/build/
+# CMake/build artifacts (must rebuild locally)
+build_dt_rt/
+build/
+*.egg-info/
+dist/
+
+# Results and outputs (large files)
+src/back_end/results/
+*.csv
+*.wav
+*.png
+*.jpg
+*.gif
+*.mp4
+
+# Temporary/debug files
+src/back_end/exemplo.txt
+src/back_end/main_py.py
+src/back_end/main_cpp2.py
+src/back_end/integration.py
+src/back_end/sim_ctrl.py
+src/back_end/fem/compare_cpp_python_integrator.py
+src/back_end/fem/smoke_test_dt_timeint.py
+
+# LaTeX temporary files
+docs/temp.tex
+docs/*.aux
+docs/*.log
+docs/*.out
+docs/*.toc
+docs/*.pdf
+
+# IDE/Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini

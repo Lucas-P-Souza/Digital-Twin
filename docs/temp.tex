@@ -1,0 +1,339 @@
+\section{Architecture du Projet}
+
+Le \textbf{système de simulation} met en œuvre la modélisation physique d'une corde vibrante en utilisant la méthode des Éléments Finis 1D (FEM 1D). Le choix d'une \textbf{architecture hybride} est stratégique pour obtenir des performances élevées, combinant l'\textbf{assemblage matriciel et le pré-traitement en Python} avec l'\textbf{intégration temporelle et le traitement haute performance en C++}. Cette combinaison assure la précision physique et la performance nécessaires à une future exécution en temps réel.
+
+Les composants logiques du Projet sont :
+\begin{itemize}
+    \item \textbf{Backend Python (Pré-traitement)} (\texttt{src/back\_end}) : responsable de l'assemblage des matrices globales ($\mathbf{M}$, $\mathbf{K}$, $\mathbf{C}$), de la préparation des événements, de la construction de la matrice de forces ($\mathbf{F}_{\mathrm{mat}}$) et de l'orchestration du cycle d'exécution.
+    \item \textbf{Backend C++ (Traitement)} (\texttt{src/back\_end/fem/c++}) : implémente l'intégrateur Newmark-$\beta$ en opérations \emph{in-place} pour une haute performance.
+    \item \textbf{Front-end} (\texttt{src/front\_end}) : Interface utilisateur graphique (GUI en PyQt5) qui gère l'\textbf{interaction utilisateur} et la \textbf{visualisation des contrôles}.
+\end{itemize}
+
+\subsection{Flux de Données / Pipeline Hybride}
+\label{sec:flux-hibride}
+
+Le pipeline de simulation du backend suit un \textbf{flux hybride Python $\leftrightarrow$ C++}. Il a été conçu pour maintenir la flexibilité du pré-traitement en Python (assemblage du maillage, événements) et déléguer le calcul numérique lourd de l'intégration temporelle au module C++, garantissant des performances élevées en temps réel. Nous détaillons ci-dessous le flux de transformation et de passage des données.
+
+\begin{figure}[htbp]
+    \centering
+    \textbf{Flux de Données Hybride}
+    % --- INCLUSION DE L'IMAGE ---
+    \includegraphics[width=14cm]{lucas/fluxo.png}
+    % --- FIN DE L'IMAGE ---
+    \caption{Flux de Données Hybride (Python $\leftrightarrow$ C++)}
+    \label{fig:flux_dados_hibrido}
+\end{figure}
+
+\begin{enumerate}
+    \item \textbf{Capture des Événements (Event Buffer) :} Les événements utilisateur (pincement, pression, etc.) et les paramètres locaux sont enregistrés en mémoire (implémenté en \textbf{Python}).
+
+    \item \textbf{Assemblage des Paramètres et des Forces (Pré-traitement) :} Python assemble les matrices globales de base ($\mathbf{M}, \mathbf{K}, \mathbf{C}$), calcule les coefficients de Rayleigh ($\alpha, \beta$) et construit la matrice de forces $\mathbf{F}_{\mathrm{mat}}$ avec une enveloppe trapézoïdale (montée-plateau-descente) appliquée au nœud de pincement.
+
+    \item \textbf{Segmentation et Corrections Locales :} Les événements définissent des segments temporels. Python calcule les matrices de correction $\Delta\mathbf{K}$ pour construire les matrices effectives du segment : $\mathbf{K}_{\mathrm{seg}} = \mathbf{K}_{\mathrm{base}} + \Delta\mathbf{K}$. Pour l'amortissement, une matrice de Rayleigh fixe $\mathbf{C}_{\mathrm{fixed}} = \alpha \mathbf{M} + \beta \mathbf{K}_{\mathrm{base}}$ est calculée une seule fois et réutilisée pour tous les segments.
+
+    \item \textbf{Appel de l'Intégrateur C++ (Traitement) :} Le backend appelle le module compilé \texttt{dt\_timeint} (\texttt{integrer\_newmark\_beta\_with\_forces\_ic}) via \texttt{pybind11}, en passant les paramètres du segment et les conditions initiales.
+
+    \item \textbf{Réception et Concaténation des Blocs :} L'intégrateur \textbf{C++} renvoie le tuple d'états $(t, \mathbf{U}, \mathbf{V}, \mathbf{A})$. \textbf{Python} concatène ces blocs pour former la solution temporelle complète.
+
+    \item \textbf{Post-traitement : Génération de Données Persistantes.} \textbf{Python} sauvegarde la solution temporelle complète sur disque (par exemple, CSV), concluant le cycle de calcul primaire.
+
+    \item \textbf{Livraison des Résultats et Génération Audio.} \textbf{Python} lit les données persistantes ou les tableaux en mémoire pour générer des artefacts consommables (WAVs et graphiques).
+\end{enumerate}
+
+\section{Librairies et Dépendances}
+Ci-dessous est présentée une liste concise des librairies utilisées dans le projet, organisée par fonction, incluant la justification de leur utilisation.
+
+\begin{itemize}
+    \item \textbf{Python (Calcul et Infrastructure)} :
+    \texttt{numpy==2.3.4}, \texttt{scipy==1.16.3}, \texttt{pandas==2.3.3}, \texttt{matplotlib}.
+    \begin{itemize}
+        \item \textbf{NumPy} : Essentiel pour l'assemblage FEM et, crucialement, pour la gestion des \textbf{tampons mémoire contigus} (\texttt{C-contiguous})\footnote{Tampons contigus : Organisation de la mémoire où les éléments du tableau sont stockés les uns à la suite des autres dans des adresses physiques séquentielles. Cela permet au processeur (et au code C++) de lire les données extrêmement vite, sans "sauter" d'une adresse à l'autre.} qui permettent un transfert efficace vers C++ via les convertisseurs natifs de pybind11/Eigen (minimisant les copies mémoire).
+        \item \textbf{SciPy} : Utilisée pour résoudre le problème généralisé des valeurs propres (module \texttt{modal.py}), l'interpolation et les solveurs auxiliaires.
+    \end{itemize}
+    
+    \item \textbf{Bindings et Build} :
+    \texttt{pybind11==3.0.1}, \texttt{cmake==4.1.2}.
+    \begin{itemize}
+        \item \textbf{pybind11} : Responsable de l'interface bidirectionnelle entre Python et C++. Les \textit{wrappers} assurent la conversion transparente des structures de données NumPy vers Eigen pour le calcul haute performance.
+    \end{itemize}
+    
+    \item \textbf{C++ (Calcul Numérique)} :
+    Librairie \textbf{Eigen} (incluse dans \texttt{third\_party/eigen-3.4.1}).
+    \begin{itemize}
+        \item \textbf{Eigen} : Utilisée comme la \textbf{principale librairie de calcul numérique en C++}, fournissant des factorisations efficaces (par exemple, LDLT/LLT/LU) et des opérations matricielles de haute performance pour l'\textbf{intégration massive} du pas de Newmark-$\beta$.
+    \end{itemize}
+    
+    \item \textbf{Front-end} :
+    \texttt{PyQt5}.
+    \begin{itemize}
+        \item \textbf{PyQt5} : Utilisée pour la construction de l'interface utilisateur graphique (GUI) et la manipulation des données d'état reçues du backend.
+    \end{itemize}
+\end{itemize}
+
+\section{Discrétisation Spatiale Non-Uniforme}
+
+Le système utilise une \textbf{maille adaptative non-uniforme} pour la discrétisation spatiale de la corde. Contrairement à une discrétisation uniforme traditionnelle, la distribution des éléments suit la \textbf{géométrie physique des frettes} d'une guitare, basée sur le système de \textbf{tempérament égal à 12 tons (12-TET)}.
+
+\subsection{Caractéristiques de la Maille}
+
+\begin{itemize}
+    \item \textbf{Nombre d'éléments :} 100 éléments finis 1D
+    \item \textbf{Nombre de nœuds :} 101 nœuds (éléments linéaires à 2 nœuds)
+    \item \textbf{Taille des éléments :} $\Delta x \in [5.1, 7.7]$ mm (non-uniforme)
+    \item \textbf{Distribution :} Les 12 premières frettes suivent la formule géométrique du 12-TET, les éléments restants couvrent la longueur totale de la corde
+\end{itemize}
+
+\noindent Cette approche permet de \textbf{concentrer les nœuds près des positions de frettes}, où les interactions mécaniques (pression du doigt) sont les plus importantes, tout en maintenant une résolution adéquate sur toute la longueur de la corde. La maille non-uniforme est définie de manière figée dans le module de configuration (\texttt{config.py}) via le vecteur \texttt{FRET\_DXS\_MM} qui spécifie la longueur de chaque élément en millimètres.
+
+\section{Configuration et Paramètres du Système}
+
+Tous les paramètres physiques, numériques et de simulation sont centralisés dans le fichier \texttt{src/back\_end/config.py}. Ce module permet de configurer de manière flexible tous les aspects du système sans modifier le code source principal.
+
+\subsection{Paramètres Configurables}
+
+Le fichier \texttt{config.py} expose un grand nombre de paramètres organisés par catégories fonctionnelles. Nous présentons ci-dessous les principales catégories (liste non exhaustive) :
+
+\begin{itemize}
+    \item \textbf{Paramètres Physiques :} Longueur de la corde (\texttt{L}), tension (\texttt{T}), densité linéique (\texttt{MU}), permettant de simuler différents types de cordes (nylon, acier, etc.) et accordages.
+    
+    \item \textbf{Amortissement de Rayleigh :} Modes de référence (\texttt{DAMPING\_MODES\_REF}) et facteurs d'amortissement cibles (\texttt{DAMPING\_ZETAS\_REF}) pour calculer les coefficients $\alpha$ et $\beta$.
+    
+    \item \textbf{Discrétisation :} Vecteur de longueurs d'éléments (\texttt{FRET\_DXS\_MM}), permettant de modifier la finesse de la maille.
+    
+    \item \textbf{Intégration Temporelle :} Pas de temps (\texttt{DT}), typiquement fixé à $1/44100$ s pour compatibilité avec l'échantillonnage audio standard.
+    
+    \item \textbf{Sorties :} Chemins des répertoires de résultats (\texttt{RESULTS\_DATA\_DIR}, \texttt{RESULTS\_PLOTS\_DIR}, \texttt{RESULTS\_AUDIOS\_DIR}), activation des exports CSV et images.
+\end{itemize}
+
+\noindent Le fichier \texttt{config.py} contient au total plus de 50 paramètres configurables couvrant tous les aspects de la simulation, de l'analyse et de la visualisation. Cette organisation centralisée facilite la \textbf{reproductibilité des simulations} et permet d'explorer rapidement différentes configurations physiques et numériques sans recompilation du module C++.
+
+\section{Composantes du Backend et Implémentation}
+Cette section détaille les modules du \texttt{backend} et l'implémentation des routines principales, de la formulation matricielle à l'intégration haute performance en C++.
+
+\subsection{Structure des Répertoires}
+
+L'organisation du code backend suit une hiérarchie modulaire claire :
+
+\begin{verbatim}
+src/back_end/
+|-- fem/
+|   |-- formulation.py       # Assemblage M, K, C
+|   |-- modal.py             # Analyse modale
+|   |-- time_integration.py  # Intégrateur Python (non utilisé par main_cpp)
+|   +-- c++/
+|       |-- CMakeLists.txt
+|       |-- pybind_bindings.cpp
+|       +-- src/fem/
+|           |-- time_integration.cpp
+|           +-- formulation.cpp
+|-- interactions/
+|   |-- excitation.py        # Enveloppes de force
+|   +-- press.py             # Événements de pression
+|-- audio/
+|   +-- generate_audio_from_positions.py
+|-- analysis/
+|   |-- fft.py
+|   +-- spectrogram.py
+|-- viz/
+|   |-- plots.py
+|   +-- anim.py
+|-- io/
+|   +-- exports.py           # Export CSV
+|-- config.py                # Configuration centralisée
++-- main_cpp.py              # Orchestrateur principal
+\end{verbatim}
+
+\noindent Cette séparation en modules fonctionnels (FEM, interactions, audio, visualisation) facilite la maintenance et l'extension du code.
+
+\subsection{Modules Python (Pré-traitement)}
+
+Les modules Python constituent la couche de pré-traitement du système, responsable de l'assemblage des matrices globales de masse ($\mathbf{M}$), raideur ($\mathbf{K}$) et amortissement ($\mathbf{C}$), ainsi que de la préparation des paramètres avant l'intégration temporelle en C++.
+
+\subsubsection{Assemblage Matriciel (\texttt{formulation.py})}
+
+Le module \texttt{fem/formulation.py} constitue le cœur de l'assemblage matriciel du système FEM. Il implémente la formulation d'éléments finis 1D pour une corde vibrante avec les caractéristiques suivantes :
+
+\paragraph{Élément de Base}
+La formulation utilise un élément fini de corde 1D à deux nœuds, avec un degré de liberté par nœud représentant le déplacement transversal $u(x,t)$. L'assemblage élément-par-élément est effectué en tenant compte de la maille non-uniforme définie par le vecteur \texttt{FRET\_DXS\_M} (en mètres, converti automatiquement depuis \texttt{FRET\_DXS\_MM}).
+
+\paragraph{Fonction Principale}
+\texttt{build\_global\_mkc\_from\_config(...)} : Point d'entrée unique pour construire les matrices globales du système à partir des matrices locales de chaque élément :
+\begin{itemize}
+    \item $\mathbf{M}$ : matrice de masse globale
+    \item $\mathbf{K}$ : matrice de raideur globale
+    \item $\mathbf{C}$ : matrice d'amortissement de Rayleigh (voir section suivante)
+\end{itemize}
+
+\noindent La fonction effectue l'assemblage élément-par-élément à partir des paramètres physiques centralisés dans \texttt{config.py}, puis applique optionnellement les conditions aux limites de Dirichlet (nœuds d'extrémité fixés).
+
+\subsubsection{Amortissement de Rayleigh}
+
+Le module \texttt{fem/formulation.py} fournit également la fonction \texttt{amortissement\_rayleigh(...)} qui calcule les coefficients de Rayleigh $\alpha$ et $\beta$ pour construire la matrice d'amortissement proportionnelle à la masse et à la raideur. Cette approche permet de cibler précisément l'amortissement modal sur deux modes de référence (typiquement les modes 1 et 4) en fonction des fréquences naturelles et des facteurs d'amortissement cibles. Le calcul nécessite donc une analyse modale préalable.
+
+\subsubsection{Analyse Modale (\texttt{modal.py})}
+
+Le module \texttt{fem/modal.py} résout le problème généralisé de valeurs propres pour extraire les fréquences naturelles et les formes modales du système. La résolution s'effectue en plusieurs étapes : détection automatique des degrés de liberté contraints (conditions de Dirichlet), extraction du sous-espace libre, transformation en problème standard, résolution spectrale via \texttt{numpy.linalg.eig}, et normalisation massique des vecteurs propres.
+
+\paragraph{Applications}
+L'analyse modale remplit deux rôles dans l'architecture :
+\begin{itemize}
+    \item \textbf{Calcul des coefficients de Rayleigh :} Fournit les fréquences naturelles nécessaires au calcul des coefficients d'amortissement.
+    \item \textbf{Visualisation et inspection :} Les formes modales normalisées permettent une validation qualitative du comportement vibratoire de la corde.
+\end{itemize} 
+
+\subsection{Implémentation de la Segmentation Temporelle}
+
+Le système implémente une stratégie de segmentation temporelle permettant de modifier dynamiquement la topologie du système en cours d'exécution pour simuler le contact du doigt sur la corde. Cette approche utilise la \textbf{Méthode de Pénalité} combinée à un profil de transition lisse pour garantir une évolution physiquement réaliste.
+
+\subsubsection{Méthode de Pénalité}
+
+Les événements de pression sont simulés via la \textbf{Méthode de Pénalité}, qui consiste à ajouter une correction de raideur locale $\Delta\mathbf{K}$ :
+
+\begin{equation}
+    \mathbf{K}_{\mathrm{seg}} = \mathbf{K}_{\mathrm{base}} + \Delta\mathbf{K}
+\end{equation}
+
+\noindent $\Delta\mathbf{K}$ est une matrice creuse (sparse) ne contenant que des termes diagonaux : $\Delta K_{jj} = k_{s,\mathrm{eff}}(t)$ pour les nœuds $j$ sous pression. Physiquement, cela revient à ajouter un ressort virtuel extrêmement raide ($k_s \gg$ raideur structurelle) sur le nœud pressé, "verrouillant" son déplacement transversal ($u \approx 0$) et simulant ainsi le contact avec la frette sans remaillage.
+
+\subsubsection{Profil Temporel de Transition}
+
+La raideur effective $k_{s,\mathrm{eff}}(t)$ varie selon un \textbf{profil de transition lisse (Hermite smoothstep)} pour éviter les discontinuités :
+
+\begin{equation}
+    k_{s,\mathrm{eff}}(t) = k_{s,\max} \cdot h(s), \quad h(s) = 3s^2 - 2s^3, \quad s = \frac{t - t_0}{t_{\mathrm{montée}}}
+\end{equation}
+
+\noindent où $s \in [0,1]$ durant la phase de montée, $h(s) = 1$ durant le plateau, et la descente suit le profil symétrique inverse. Cette fonction garantit $h(0) = 0$, $h(1) = 1$, avec dérivées nulles aux extrémités, assurant une transition $C^1$-continue.
+
+\subsubsection{Stratégie d'Amortissement Fixe}
+
+La matrice d'amortissement est calculée une seule fois avant la segmentation :
+
+\begin{equation}
+    \mathbf{C}_{\mathrm{fixed}} = \alpha \mathbf{M} + \beta \mathbf{K}_{\mathrm{base}}
+\end{equation}
+
+\noindent en utilisant $\mathbf{K}_{\mathrm{base}}$ non-modifiée. Cette stratégie évite que le terme de Rayleigh $\beta \cdot \mathbf{K}$ change lorsque $\mathbf{K}_{\mathrm{seg}}$ varie, préservant ainsi un comportement dissipatif cohérent. $\mathbf{C}_{\mathrm{fixed}}$ est réutilisée pour tous les segments.
+
+% --- NOVA PÁGINA PARA C++ (MATEMÁTICA PESADA) ---
+\subsection{C++ (\texttt{src/back\_end/fem/c++})}
+
+\paragraph{Fonctions centrales de l'intégrateur}
+Le module \texttt{dt\_timeint} expose les fonctions principales suivantes à Python via \texttt{pybind11} :
+\begin{itemize}
+    \item \texttt{integrer\_newmark\_beta\_with\_forces(M,C,K,Fmat,dt)}
+    \item \texttt{integrer\_newmark\_beta\_with\_forces\_ic(M,C,K,Fmat,dt,U0,V0)} (pour l'intégration segmentée)
+\end{itemize}
+
+\paragraph{Configuration de Compilation}
+Le module C++ est compilé en utilisant \textbf{g++ 12 ou supérieur} (avec support C++17).
+
+\paragraph{Optimisation de l'Interface Python-C++ (Minimal-Copy)}
+L'architecture hybride repose sur une gestion rigoureuse de la mémoire. Le module C++ tire parti de l'intégration étroite entre pybind11 et Eigen pour minimiser les copies de données. Lorsque les tampons NumPy sont contigus (C-contiguous), les convertisseurs pybind11/Eigen peuvent accéder directement aux données pour les matrices en lecture seule (comme M, K). Pour garantir la sécurité mémoire pendant l'exécution (lifetime), certaines structures comme les conditions initiales et les matrices de force sont copiées stratégiquement à l'entrée de l'intégrateur. Cette architecture minimise l'overhead de transfert Python-C++ et prépare le terrain pour une future parallélisation via la gestion du GIL.
+
+\paragraph{Correspondance entre la formulation mathématique et l'implémentation}
+L'intégrateur implémente le schéma \textbf{Newmark-$\beta$} en C++ avec Eigen. Le système résolu à chaque pas de temps est :
+\begin{equation}
+    \mathbf{K}_{\mathrm{eff}} \mathbf{U}_{k+1}^f = \mathrm{RHS}, \quad \text{où } \mathbf{K}_{\mathrm{eff}} = \mathbf{K}_{ff} + a_1\,\mathbf{C}_{ff} + a_0\,\mathbf{M}_{ff}.
+    \label{eq:keff_system}
+\end{equation}
+
+\noindent Dans l'implémentation, l'intégrateur détecte et supprime les degrés de liberté de Dirichlet (conditions aux limites) et construit les sous-matrices libres $\mathbf{M}_{ff}$, $\mathbf{C}_{ff}$, $\mathbf{K}_{ff}$. La matrice effective est formée et factorisée sur ce sous-espace libre, et les solutions sont ensuite "plongées" dans le vecteur global.
+
+\subsubsection{Détails Algorithmiques de l'Intégration}
+Pour assurer la correspondance exacte avec l'implémentation C++, voici les formules explicites utilisées :
+
+\paragraph{Boucle Temporelle (RHS et Mise à Jour)}
+À chaque pas $k$, le vecteur de second membre (RHS) est assemblé :
+\begin{equation}
+    \mathrm{RHS}_{k+1}^f = \mathbf{F}_{k+1}^f + \mathbf{M}_{ff} \left( a_0 \mathbf{U}_k^f + a_2 \mathbf{V}_k^f + a_3 \mathbf{A}_k^f \right) + \mathbf{C}_{ff} \left( a_1 \mathbf{U}_k^f + a_4 \mathbf{V}_k^f + a_5 \mathbf{A}_k^f \right).
+\end{equation}
+Le déplacement $\mathbf{U}_{k+1}^f$ est obtenu en résolvant $\mathbf{K}_{\mathrm{eff}} \mathbf{U}_{k+1}^f = \mathrm{RHS}_{k+1}^f$. Ensuite, les vitesses et accélérations sont mises à jour :
+\begin{align}
+    \mathbf{A}_{k+1}^f &= a_0 (\mathbf{U}_{k+1}^f - \mathbf{U}_k^f) - a_2 \mathbf{V}_k^f - a_3 \mathbf{A}_k^f, \\
+    \mathbf{V}_{k+1}^f &= \mathbf{V}_k^f + \Delta t \left[ (1-\gamma) \mathbf{A}_k^f + \gamma \mathbf{A}_{k+1}^f \right].
+\end{align}
+
+\paragraph{Interprétation Physique du Schéma Numérique}
+À chaque pas de temps, le schéma de Newmark transforme la dynamique de la corde en un \textbf{problème d'équilibre statique équivalent}. La matrice $\mathbf{K}_{\mathrm{eff}}$ agrège la rigidité structurelle avec les effets d'inertie et d'amortissement. Résoudre ce système revient à trouver la position d'équilibre instantanée des nœuds sous l'effet des forces externes et inertielles.
+
+\vspace{0.3cm}
+
+\subsection{Post-Traitement et Génération de Résultats}
+
+Après l'intégration temporelle, le backend Python effectue le post-traitement des résultats pour générer des artefacts consommables et persistants.
+
+\subsubsection{Export CSV}
+
+La solution temporelle complète $(t, \mathbf{U}, \mathbf{V}, \mathbf{A})$ retournée par l'intégrateur C++ est sauvegardée dans un fichier CSV (\texttt{string\_positions.csv}) via le module \texttt{io/exports.py}. Le fichier contient une colonne de temps \texttt{t} et une colonne par nœud (\texttt{u\_0}, \texttt{u\_1}, ..., \texttt{u\_100}), permettant une inspection détaillée et une analyse post-simulation.
+
+\subsubsection{Génération Audio (WAV)}
+
+Le module \texttt{audio/generate\_audio\_from\_positions.py} convertit les déplacements nodaux en fichier audio WAV mono 16-bit. Le processus est le suivant :
+
+\begin{enumerate}
+    \item \textbf{Lecture du CSV :} Charge le fichier \texttt{string\_positions.csv} généré précédemment.
+    
+    \item \textbf{Sélection du capteur virtuel :} Extrait le déplacement transversal d'un nœud spécifique (typiquement le nœud du milieu, correspondant à la position d'un capteur sur une guitare réelle). Ce déplacement $u(t)$ représente le signal acoustique capturé.
+    
+    \item \textbf{Rééchantillonnage (si nécessaire) :} Si le pas de temps de simulation diffère de la fréquence d'échantillonnage audio standard (44.1 kHz), une interpolation linéaire (\texttt{scipy.interpolate.interp1d}) est appliquée pour garantir la compatibilité.
+    
+    \item \textbf{Normalisation et écriture :} Le signal est normalisé dans l'intervalle $[-1, 1]$, converti en entiers 16-bit, et écrit dans un fichier WAV via \texttt{scipy.io.wavfile.write}.
+\end{enumerate}
+
+\noindent Ce pipeline permet d'obtenir un \textbf{fichier audio jouable} directement à partir de la simulation physique, validant qualitativement le réalisme timbral et l'accord de la note générée.
+
+% --- NOVA PÁGINA PARA O FRONT-END (PARA A IMAGEM CABER) ---
+\clearpage
+\section{Front-end (\texttt{src/front\_end})}
+
+\subsection{Interface Graphique et Interaction}
+
+Le front-end, implémenté avec \texttt{PyQt5}, constitue un prototype d'interface visuelle permettant la manipulation interactive des paramètres de simulation. Bien qu'actuellement découplé du backend (fonctionnant de manière indépendante), cette couche démontre les concepts d'interaction utilisateur qui pourront être intégrés au système complet dans une version future.
+
+La fenêtre principale affiche une représentation schématique de la corde sur un thème sombre, avec les frettes numérotées (1 à 12) et deux curseurs interactifs permettant de contrôler les points d'interaction physique sur la corde.
+
+\subsubsection{Éléments Visuels et Code Couleur}
+
+L'interface utilise un système de couleurs distinct pour différencier les deux paramètres d'interaction principaux :
+
+\begin{itemize} \setlength\itemsep{0em}
+    \item \textbf{Curseur de Note (Bleu/Cyan) :} Représenté par une ligne verticale en pointillés, ce curseur indique la position de pression du doigt virtuel sur la corde. Il correspond au nœud qui sera contraint lors d'un événement de pression, simulant le contact avec une frette.
+    
+    \item \textbf{Curseur d'Attaque (Orange) :} Représenté par une ligne continue avec une cible circulaire, ce curseur marque le point d'excitation où la force de pincement sera appliquée pour initier la vibration de la corde.
+    
+    \item \textbf{Barre d'État (Pied de page) :} Une ligne d'informations structurée affiche les métriques de positionnement en temps réel, séparées par des barres verticales ($|$). La partie gauche affiche les données du curseur bleu (Élément/Nœud/Position $x$ en mètres), la partie droite les données du curseur orange (Pourcentage/Élément/Nœud), et l'extrémité droite indique l'état booléen des actions \textit{Pincer} et \textit{Press}.
+\end{itemize}
+
+% --- BLOCO DE IMAGEM ---
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=16cm]{lucas/front.png}
+    \caption{Interface du simulateur : Curseur de note (bleu) et curseur d'attaque (orange) avec barre de métriques inférieure.}
+    \label{fig:frontend_gui}
+\end{figure}
+% -----------------------
+
+\subsubsection{Contrôles Clavier et Logique d'Interaction}
+
+L'interaction avec l'interface s'effectue entièrement via le clavier, permettant un contrôle précis et rapide des paramètres de simulation. Le système de commandes est organisé selon deux modes d'interaction : le positionnement continu (avec déplacement fluide) et le positionnement discret (saut direct vers les frettes).
+
+La table ci-dessous détaille la correspondance entre les touches et leur comportement dans l'interface :
+
+\begin{table}[htbp]
+\centering
+\renewcommand{\arraystretch}{1.2} 
+\caption{Mappage des commandes clavier et comportements associés}
+\label{tab:keyboard_mapping}
+\begin{tabular}{|l|p{10cm}|}
+\hline
+\textbf{Touche} & \textbf{Comportement / Logique} \\ \hline
+\texttt{A} / \texttt{D} & Déplace le \textbf{Curseur Bleu} (position de pression) avec une précision fine. Incrément de 0,01 ou alignement automatique (\textit{snap}) vers le nœud FEM voisin. \\ \hline
+\texttt{Flèches} ($\leftarrow/\rightarrow$) & Déplace le \textbf{Curseur Orange} (point d'attaque) de manière continue. Le mouvement se répète tant que la touche est maintenue enfoncée (intervalle de rafraîchissement $\approx$ 33ms). \\ \hline
+\texttt{W} (Press) & Active et maintient l'état de pression sur la corde. L'indicateur « Press » dans la barre d'état s'allume, simulant le contact continu du doigt avec la frette. \\ \hline
+\texttt{Flèche} ($\uparrow$) & Déclenche l'événement de « pincement » (excitation initiale). L'indicateur « Pincer » réagit visuellement de manière momentanée pour confirmer l'action. \\ \hline
+\texttt{0..9}, \texttt{-}, \texttt{=} & Positionne instantanément le \textbf{Curseur Bleu} sur les frettes 1 à 12 correspondantes. Permet un accès rapide aux positions musicales prédéfinies sans déplacement continu. \\ \hline 
+\end{tabular}
+\end{table}
+
+\noindent Cette organisation des contrôles permet de simuler de manière intuitive les gestes d'un guitariste : sélection de la frette (curseur bleu), choix du point d'attaque (curseur orange), maintien de la note (touche \texttt{W}), et déclenchement du pincement (flèche haute).
